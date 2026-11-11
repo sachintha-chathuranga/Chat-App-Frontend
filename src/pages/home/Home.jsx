@@ -1,6 +1,5 @@
 import {Close, SearchOutlined} from '@mui/icons-material';
 import React, {memo, useCallback, useEffect, useRef, useState} from 'react';
-import {fetchAllNotification, getFriend} from '../../services/apiCalls';
 import Friend from '../../component/Friend';
 import Header from '../../component/Header/Header';
 import FriendSkeleton from '../../component/Skeletons/Friend/FriendSkeleton';
@@ -8,7 +7,9 @@ import {useAuth} from '../../context/AuthContext/AuthContext';
 import {useSocket} from '../../context/SocketContext/SocketContext';
 import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import useFriend from '../../hooks/useFriend';
+import {fetchAllNotification, getFriend} from '../../services/apiCalls';
 import './home.css';
+import { CircularProgress } from '@mui/material';
 
 const Home = () => {
 	const privateApi = useAxiosPrivate();
@@ -22,9 +23,15 @@ const Home = () => {
 	const [show, setShow] = useState(false);
 	const [notification, setNotification] = useState([]);
 	const [index, setindex] = useState(1);
-	const {friends, setfriend, isFetching, error, sethasMore, hasMore} = useFriend(index, active, isSearch, searchInput);
+	const {friends, setfriend, isFetching, error, sethasMore, hasMore, isPaginating} = useFriend(
+		index,
+		active,
+		isSearch,
+		searchInput
+	);
 	const skeletonFriends = [0, 1, 2, 3, 4];
 	const friendsRef = useRef(null);
+
 	useEffect(() => {
 		fetchAllNotification(privateApi).then((data) => {
 			data && data.length !== 0 && setNotification(data);
@@ -148,8 +155,9 @@ const Home = () => {
 				<div className="users-list">
 					{error && <div className="error-txt">{error}</div>}
 
-					{!isFetching
-						? friends.map((f, i) => {
+					{!isFetching ? (
+						<>
+							{friends.map((f, i) => {
 								if (friends.length === i + 1) {
 									return (
 										<div key={f.user_id} ref={lastfriendRef}>
@@ -158,10 +166,19 @@ const Home = () => {
 									);
 								}
 								return <Friend key={f.user_id} notifi={notification} friend={f} />;
-						  })
-						: skeletonFriends.map((i) => {
-								return <FriendSkeleton key={i} />;
-						  })}
+							})}
+
+							{isPaginating && (
+								<div className="loading-container">
+									<CircularProgress style={{color: '#09b309', width: '38px', height: '38px'}} />
+								</div>
+							)}
+						</>
+					) : (
+						skeletonFriends.map((i) => {
+							return <FriendSkeleton key={i} />;
+						})
+					)}
 				</div>
 			</section>
 		</div>

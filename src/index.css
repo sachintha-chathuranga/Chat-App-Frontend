@@ -24,6 +24,7 @@
 	--incoming-chat-skeleton: #b1b1b1;
 	--outgoing-chat-skeleton: var(--skeleton);
 	--warning-color: #f86f6f;
+	--warning-overlay: #f5f5f591;
 	--error-bg: #f8d7da;
 	--error-text: #a32632;
 	--error-border: #a32632;
@@ -54,7 +55,8 @@
 	--incoming-chat: #01a5b7ba;
 	--incoming-chat-skeleton: #00575f94;
 	--outgoing-chat-skeleton: #333;
-	--warning-color: #c10000b8;
+	--warning-color: #bd2c23;
+	--warning-overlay: #00000091;
 	--error-bg: #a32632;
 	--error-text: #ffbcc3f2;
 	--error-border: #a32632;
@@ -111,7 +113,6 @@ body {
 	display: flex;
 	align-items: center;
 	padding-bottom: 10px;
-	border-bottom: 1px solid var(--base-variant);
 }
 .form header .logo {
 	width: 75px;
@@ -135,6 +136,12 @@ form .name-details .field:last-child {
 	position: relative;
 	flex-direction: column;
 	margin-bottom: 10px;
+}
+.login.form form .field.button {
+	margin-top: 10px;
+}
+.signup.form form .field.button {
+	margin-top: 20px;
 }
 .form form .checkBoxField {
 	padding: 10px 0 6px 15px;
@@ -165,17 +172,6 @@ form .name-details .field:last-child {
 }
 .form form .image input {
 	font-size: 17px;
-}
-.form form button.loginBtn {
-	margin-top: 13px;
-	height: 45px;
-	border: none;
-	font-size: 17px;
-	font-weight: 400;
-	background: var(--primary-color);
-	color: var(--btn-text-color);
-	border-radius: 5px;
-	cursor: pointer;
 }
 
 .form form .field .svg {

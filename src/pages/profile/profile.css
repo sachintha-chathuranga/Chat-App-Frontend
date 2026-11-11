@@ -162,90 +162,6 @@
 	background: #ce4242;
 }
 
-.profile .msg-wrapper {
-	margin-top: 37%;
-	z-index: 10;
-	border-radius: 5px;
-	text-align: center;
-	box-shadow: 4px 6px 28px 0 rgba(0, 0, 0, 0.2);
-}
-.profile .msg-wrapper h3 {
-	background: var(--warning-color);
-	width: 100%;
-	border-radius: 5px 5px 0 0;
-	padding: 9px;
-	font-size: 24px;
-	font-weight: 600;
-	color: rgb(255, 255, 255);
-	letter-spacing: 1.4px;
-}
-.profile .msg-wrapper .msg-body {
-	padding: 20px 30px 0 30px;
-	width: 100%;
-	background-color: var(--background-variant);
-}
-.profile .msg-wrapper .msg-body button {
-	padding: 6px 17px;
-	width: 102px;
-	margin: 10px;
-	border: none;
-	cursor: pointer;
-	border-radius: 3px;
-	border: 1px solid var(--secondary-text);
-	background-color: #e7e6e600;
-	color: var(--text-color);
-}
-.profile .msg-wrapper .msg-body #foot {
-	padding: 8px;
-}
-.profile .msg-wrapper .msg-body #foot .cancel-btn:hover {
-	color: white;
-	background-color: var(--primary-color);
-	border: none;
-}
-.profile .msg-wrapper .msg-body #foot .yes-btn:hover {
-	color: white;
-	background-color: var(--warning-color);
-	border: none;
-}
-
-.profile .msg-wrapper .msg-body div p {
-	margin-bottom: 10px;
-}
-.profile .msg-wrapper .msg-body #step-2 {
-	display: flex;
-	position: relative;
-	flex-direction: column;
-	margin-bottom: 10px;
-}
-.profile .msg-wrapper .msg-body #step-2 label {
-	margin-bottom: 3px;
-}
-.profile .msg-wrapper .msg-body #step-2 input {
-	outline: none;
-	height: 40px;
-	width: 100%;
-	font-size: 16px;
-	padding: 0 10px;
-	border: 1px solid var(--input-border-color);
-	background-color: var(--input-bg-color);
-	color: var(--text-color);
-	border-radius: 5px;
-	margin: 10px 0;
-}
-.profile .msg-wrapper .msg-body #step-2 .svg {
-	position: absolute;
-	right: 15px;
-	color: var(--secondary-text);
-	top: 37%;
-	transform: translateY(-50%);
-	cursor: pointer;
-}
-.profile .msg-wrapper .msg-body #step-2 .svg.active {
-	color: var(--text-color);
-	content: '\f070';
-}
-
 @media only screen and (max-width: 500px) {
 	.profile {
 		padding: 0;
@@ -289,12 +205,5 @@
 	.profile .shareOptionText {
 		font-size: 15px;
 	}
-	.profile .msg-wrapper .msg-body {
-		padding: 20px 20px 0 20px;
-	}
-	.profile .msg-wrapper .msg-body #step-2 input {
-		height: 35px;
-		font-size: 15px;
-		border-radius: 3px;
-	}
+
 }

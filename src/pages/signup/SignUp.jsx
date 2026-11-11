@@ -1,7 +1,7 @@
 import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
-import {CircularProgress} from '@mui/material';
 import {useRef, useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
+import SubmitButton from '../../component/SubmitBtn/SubmitButton';
 import {PF} from '../../config/env';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 
@@ -23,7 +23,7 @@ function SignUp() {
 			password: password.current.value.trim(),
 		};
 		signUp(user).then((res) => {
-			console.log(res)
+			console.log(res);
 			if (res === 200) navigate('/login');
 		});
 	};
@@ -85,19 +85,7 @@ function SignUp() {
 					</div>
 
 					<div className="field button">
-						<button type="submit" className="loginBtn" disabled={isFetching}>
-							{isFetching ? (
-								<CircularProgress
-									style={{
-										color: 'white',
-										width: '30px',
-										height: '30px',
-									}}
-								/>
-							) : (
-								'Sign UP'
-							)}
-						</button>
+						<SubmitButton text="SignUp" isFetching={isFetching} />
 					</div>
 				</form>
 				<div className="link">

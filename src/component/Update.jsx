@@ -8,6 +8,7 @@ import {useAuth} from '../context/AuthContext/AuthContext';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';
 import {deletPicture, getSignRequest, userUpdateCall} from '../services/apiCalls';
 import Header from './Header/Header';
+import SubmitButton from './SubmitBtn/SubmitButton';
 
 const validFileType = ['image/png', 'image/jpg', 'image/jpeg'];
 
@@ -151,7 +152,7 @@ const Update = ({toggleWarning}) => {
 					setsignedRequest(res.data.signedRequest);
 				} else {
 					setFile(null);
-					setSeverError('Sever does not give any response!');
+					setSeverError('Sever does not respond!');
 					setTimeout(() => {
 						setSeverError(null);
 					}, 5000);
@@ -264,19 +265,7 @@ const Update = ({toggleWarning}) => {
 						)}
 					</div>
 					<div className="field button">
-						<button type="submit" className="loginBtn" disabled={isFetching}>
-							{isFetching ? (
-								<CircularProgress
-									style={{
-										color: 'white',
-										width: '26px',
-										height: '26px',
-									}}
-								/>
-							) : (
-								'Save Changes'
-							)}
-						</button>
+						<SubmitButton text="Save Changes" isFetching={isFetching} />
 					</div>
 				</form>
 			</div>

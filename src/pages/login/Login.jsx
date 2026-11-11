@@ -1,7 +1,7 @@
 import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
-import {CircularProgress} from '@mui/material';
 import {useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
+import SubmitButton from '../../component/SubmitBtn/SubmitButton';
 import {PF} from '../../config/env';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 
@@ -61,19 +61,7 @@ export default function Login() {
 						<label htmlFor="checkBox">Keep my signIn</label>
 					</div>
 					<div className="field button">
-						<button type="submit" className="loginBtn" disabled={isFetching}>
-							{isFetching ? (
-								<CircularProgress
-									style={{
-										color: 'white',
-										width: '30px',
-										height: '30px',
-									}}
-								/>
-							) : (
-								'Login'
-							)}
-						</button>
+						<SubmitButton text="Login" isFetching={isFetching} />
 					</div>
 				</form>
 				<div className="link">

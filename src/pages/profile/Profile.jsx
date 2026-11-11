@@ -1,10 +1,10 @@
 import React, {useCallback, useState} from 'react';
-import {} from '../../services/apiCalls';
 import Update from '../../component/Update';
-import Warnnig from '../../component/Warnnig';
+import Warnnig from '../../component/WarningLayout/Warnnig';
+import {ClearError} from '../../context/AuthContext/AuthActions';
 import {useAuth} from '../../context/AuthContext/AuthContext';
+import {} from '../../services/apiCalls';
 import './profile.css';
-import { ClearError } from '../../context/AuthContext/AuthActions';
 
 export default function Profile() {
 	const {dispatch} = useAuth();
@@ -19,7 +19,8 @@ export default function Profile() {
 	return (
 		<div className="wrapper">
 			<section className="profile">
-				{!isWarning ? <Update toggleWarning={toggleWarning} /> : <Warnnig toggleWarning={toggleWarning} />}
+				{isWarning && <Warnnig toggleWarning={toggleWarning} />}
+				<Update toggleWarning={toggleWarning} />
 			</section>
 		</div>
 	);

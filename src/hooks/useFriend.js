@@ -5,6 +5,7 @@ import useAxiosPrivate from './useAxiosPrivate';
 const useFriend = (index, active, isSearch, searchInput) => {
 	const [friends, setfriend] = useState([]);
 	const [isFetching, setIsFetching] = useState(false);
+	const [isPaginating, setIsPaginating] = useState(false);
 	const [error, seterror] = useState(null);
 	const [hasMore, sethasMore] = useState(true);
 	const privateApi = useAxiosPrivate();
@@ -12,13 +13,12 @@ const useFriend = (index, active, isSearch, searchInput) => {
 	useEffect(() => {
 		//appending to current friendlist
 		if (friends.length >= 15) {
-			setIsFetching(true);
+			setIsPaginating(true);
 			isSearch
 				? searchFriend(privateApi, index, searchInput)
 						.then((d) => {
 							setfriend((prev) => [...prev, ...d]);
 							sethasMore(Boolean(d.length === 15));
-							setIsFetching(false);
 						})
 						.catch((e) => {
 							if (!e?.response) {
@@ -28,13 +28,12 @@ const useFriend = (index, active, isSearch, searchInput) => {
 							} else {
 								seterror('You are currently offline. Check your internet Connection!');
 							}
-							setIsFetching(false);
 						})
+						.finally(() => setIsPaginating(false))
 				: fetchFriendList(privateApi, index)
 						.then((d) => {
 							setfriend((prev) => [...prev, ...d]);
 							sethasMore(Boolean(d.length === 15));
-							setIsFetching(false);
 						})
 						.catch((e) => {
 							if (!e?.response) {
@@ -44,8 +43,8 @@ const useFriend = (index, active, isSearch, searchInput) => {
 							} else {
 								seterror('You are currently offline. Check your internet Connection!');
 							}
-							setIsFetching(false);
-						});
+						})
+						.finally(() => setIsPaginating(false));
 		}
 		// eslint-disable-next-line
 	}, [index]);
@@ -85,9 +84,9 @@ const useFriend = (index, active, isSearch, searchInput) => {
 						setIsFetching(false);
 					});
 		// eslint-disable-next-line
-	}, [active, privateApi]);
+	}, [active]);
 
-	return {friends, setfriend, isFetching, error, sethasMore, hasMore};
+	return {friends, setfriend, isFetching, error, sethasMore, hasMore, isPaginating};
 };
 
 export default useFriend;

@@ -98,7 +98,7 @@
 }
 .users-list {
 	height: 350px;
-	overflow-y: scroll;
+	overflow-y: auto;
 }
 .users-list .friend {
 	page-break-after: 10px;
@@ -162,7 +162,10 @@
 .loading-wrap {
 	text-align: center;
 }
-
+.loading-container {
+	text-align: center;
+	margin-top: 30px;
+}
 @media only screen and (max-width: 500px) {
 	.home {
 		padding: 0;

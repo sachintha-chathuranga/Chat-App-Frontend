@@ -1,0 +1,19 @@
+button.submit-btn {
+	height: 45px;
+	border: none;
+	font-size: 17px;
+	font-weight: 400;
+	background: var(--primary-color);
+	color: var(--btn-text-color);
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+@media only screen and (max-width: 500px) {
+	button.submit-btn {
+		margin-top: 10px;
+		height: 40px;
+		font-size: 15px;
+		border-radius: 5px;
+	}
+}

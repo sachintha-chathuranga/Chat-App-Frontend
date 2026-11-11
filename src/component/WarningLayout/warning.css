@@ -1,0 +1,105 @@
+.msg-container {
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background-color: var(--warning-overlay);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.msg-box {
+	margin: 0 40px;
+	border-radius: 5px;
+	text-align: center;
+	box-shadow: 4px 6px 28px 0 rgba(0, 0, 0, 0.2);
+}
+.msg-box h3 {
+	background: var(--warning-color);
+	border-radius: 5px 5px 0 0;
+	padding: 9px;
+	font-size: 24px;
+	font-weight: 600;
+	color: rgb(255, 255, 255);
+	letter-spacing: 1.4px;
+}
+.msg-box .msg-body {
+	padding: 20px 30px 0 30px;
+	background-color: var(--background-variant);
+}
+.msg-box .msg-body button {
+	padding: 6px 17px;
+	width: 102px;
+	margin: 10px;
+	cursor: pointer;
+	border-radius: 3px;
+	border: 1px solid var(--secondary-text);
+	background-color: #e7e6e600;
+	color: var(--text-color);
+}
+.msg-box .msg-body #foot {
+	padding: 8px;
+}
+.msg-box .msg-body #foot .cancel-btn:hover {
+	color: white;
+	background-color: var(--primary-color);
+	border: none;
+}
+.msg-box .msg-body #foot .yes-btn:hover {
+	color: white;
+	background-color: var(--warning-color);
+	border: none;
+}
+
+.msg-box .msg-body div p {
+	margin-bottom: 10px;
+}
+.msg-box .msg-body #step-2 {
+	display: flex;
+	position: relative;
+	flex-direction: column;
+	margin-bottom: 10px;
+}
+.msg-box .msg-body #step-2 label {
+	margin-bottom: 3px;
+}
+.msg-box .msg-body #step-2 input {
+	outline: none;
+	height: 40px;
+	width: 100%;
+	font-size: 16px;
+	padding: 0 10px;
+	border: 1px solid var(--input-border-color);
+	background-color: var(--input-bg-color);
+	color: var(--text-color);
+	border-radius: 5px;
+	margin: 10px 0;
+}
+
+.msg-box .msg-body #step-2 .svg {
+	position: absolute;
+	right: 15px;
+	color: var(--secondary-text);
+	top: 37%;
+	transform: translateY(-50%);
+	cursor: pointer;
+}
+.msg-box .msg-body #step-2 .svg.active {
+	color: var(--text-color);
+	content: '\f070';
+}
+@media only screen and (max-width: 500px) {
+	.msg-box {
+		margin: 0px 17px;
+	}
+	.msg-box .msg-body {
+		padding: 20px 20px 0 20px;
+	}
+	.msg-box .msg-body #step-2 input {
+		height: 35px;
+		font-size: 15px;
+		border-radius: 3px;
+	}
+}
