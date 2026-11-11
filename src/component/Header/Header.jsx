@@ -11,12 +11,13 @@ import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined
 import {IconButton} from '@mui/material';
 import {memo, useCallback, useEffect, useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
-import {clearError, clearMessages, logOutCall} from '../../services/apiCalls';
 import {PF, imageUrl} from '../../config/env';
+import {ClearError} from '../../context/AuthContext/AuthActions';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 import {useSocket} from '../../context/SocketContext/SocketContext';
 import {useVideoCall} from '../../context/VideoCallContext/VideoCallContext';
 import useAxiosPrivate from '../../hooks/useAxiosPrivate';
+import {clearMessages, logOutCall} from '../../services/apiCalls';
 import CallNotification from '../CallNotification/CallNotification';
 import ThemeButton from '../ThemeButton';
 import './header.css';
@@ -58,7 +59,7 @@ const Header = (props) => {
 				navigate('/login');
 			} else {
 				setTimeout(() => {
-					clearError(dispatch);
+					dispatch(ClearError());
 				}, 5000);
 			}
 		});

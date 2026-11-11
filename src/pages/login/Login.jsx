@@ -2,33 +2,25 @@ import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
 import {CircularProgress} from '@mui/material';
 import {useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
-import {clearError, loginCall} from '../../services/apiCalls';
+import {PF} from '../../config/env';
 import {useAuth} from '../../context/AuthContext/AuthContext';
-import { PF } from '../../config/env';
 
 export default function Login() {
 	const email = useRef();
 	const password = useRef();
 	const [isActive, setisActive] = useState(false);
 	const [rememberMe, setRememberMe] = useState(false);
-	const {isFetching, error, dispatch} = useAuth();
+	const {isFetching, error, signIn} = useAuth();
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		loginCall(
+		signIn(
 			{
 				email: email.current.value.trim(),
 				password: password.current.value.trim(),
 			},
-			rememberMe,
-			dispatch
-		).then((res) => {
-			if (res !== 200) {
-				setTimeout(() => {
-					clearError(dispatch);
-				}, 5000);
-			}
-		});
+			rememberMe
+		);
 	};
 
 	return (

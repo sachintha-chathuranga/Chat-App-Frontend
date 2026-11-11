@@ -2,9 +2,10 @@ import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
 import {CircularProgress} from '@mui/material';
 import React, {memo, useRef, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import {clearError, userDeleteCall} from '../services/apiCalls';
+import {ClearError} from '../context/AuthContext/AuthActions';
+import {useAuth} from '../context/AuthContext/AuthContext';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';
-import { useAuth } from '../context/AuthContext/AuthContext';
+import {userDeleteCall} from '../services/apiCalls';
 
 function Warnnig({toggleWarning}) {
 	const navigate = useNavigate();
@@ -25,7 +26,7 @@ function Warnnig({toggleWarning}) {
 			res === 200
 				? navigate('/login')
 				: setTimeout(() => {
-						clearError(dispatch);
+						dispatch(ClearError());
 				  }, 5000);
 		});
 	};
@@ -71,7 +72,7 @@ function Warnnig({toggleWarning}) {
 							<button
 								onClick={() => {
 									toggleWarning();
-									clearError(dispatch);
+									dispatch(ClearError());
 								}}
 								className="cancel-btn"
 								disabled={isFetching}

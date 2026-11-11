@@ -7,13 +7,13 @@ import {useAuth} from '../context/AuthContext/AuthContext';
 let refreshPromise = null;
 
 const useAxiosPrivate = () => {
-	const {user, dispatch} = useAuth();
+	const {token, dispatch} = useAuth();
 
 	useEffect(() => {
 		const requestIntercept = publicApi.interceptors.request.use(
 			(config) => {
 				if (!config.headers['Authorization']) {
-					config.headers['Authorization'] = `Bearer ${user?.access_token}`;
+					config.headers['Authorization'] = `Bearer ${token}`;
 				}
 				return config;
 			},
@@ -34,9 +34,9 @@ const useAxiosPrivate = () => {
 						});
 					}
 					// Wait for the shared refresh operation
-					const token = await refreshPromise;
-					if (token) {
-						prevRequest.headers['Authorization'] = `Bearer ${token}`;
+					const newToken = await refreshPromise;
+					if (newToken) {
+						prevRequest.headers['Authorization'] = `Bearer ${newToken}`;
 						return publicApi(prevRequest);
 					}
 					return Promise.reject(err);
@@ -49,7 +49,7 @@ const useAxiosPrivate = () => {
 			publicApi.interceptors.request.eject(requestIntercept);
 			publicApi.interceptors.response.eject(responseIntercept);
 		};
-	}, [user, dispatch]);
+	}, [token, dispatch]);
 
 	return publicApi;
 };

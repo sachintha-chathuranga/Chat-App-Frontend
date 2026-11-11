@@ -6,17 +6,17 @@ const SOCKET_URL = process.env.REACT_APP_API_SOCKET_URL;
 const SocketContext = createContext();
 
 const SocketContextProvider = ({children}) => {
-	const {user} = useAuth();
+	const {token} = useAuth();
 	const [socket, setSocket] = useState(null);
 	const [isConnected, setIsConnected] = useState(false);
 
 	// Keep the latest token available to the socket
-	const tokenRef = useRef(user?.access_token);
+	const tokenRef = useRef(token);
 
-	tokenRef.current = user?.access_token;
+	tokenRef.current = token;
 
 	const connectSocket = useCallback(() => {
-		if (!user?.access_token) return;
+		if (!token) return;
 		// Prevent duplicate connections
 		if (socket?.connected) return;
 		console.log('ConnectSocket Called');
@@ -54,7 +54,7 @@ const SocketContextProvider = ({children}) => {
 		setSocket(newSocket);
 		newSocket.connect();
 		// eslint-disable-next-line
-	}, [user, user?.access_token]);
+	}, [token]);
 
 	const disconnectSocket = useCallback(() => {
 		if (!socket) return;
@@ -70,13 +70,13 @@ const SocketContextProvider = ({children}) => {
 
 	// Connect when authenticated
 	useEffect(() => {
-		if (user?.access_token) {
+		if (token) {
 			connectSocket();
 		} else {
 			disconnectSocket();
 		}
 		// eslint-disable-next-line
-	}, [user,user?.accessToken]);
+	}, [token]);
 
 	return (
 		<SocketContext.Provider value={{socket, isConnected, connectSocket, disconnectSocket}}>

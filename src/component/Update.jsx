@@ -2,11 +2,11 @@ import {Cancel, PermMedia, VisibilityOffOutlined, VisibilityOutlined} from '@mui
 import {CircularProgress} from '@mui/material';
 import axios from 'axios';
 import React, {memo, useRef, useState} from 'react';
-import {clearError, deletPicture, getSignRequest, userUpdateCall} from '../services/apiCalls';
 import {PF, imageUrl} from '../config/env';
-import {UpdateFailure, UpdateStart} from '../context/AuthContext/AuthActions';
+import {ClearError, StartLoading, SetError} from '../context/AuthContext/AuthActions';
 import {useAuth} from '../context/AuthContext/AuthContext';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';
+import {deletPicture, getSignRequest, userUpdateCall} from '../services/apiCalls';
 import Header from './Header/Header';
 
 const validFileType = ['image/png', 'image/jpg', 'image/jpeg'];
@@ -40,21 +40,21 @@ const Update = ({toggleWarning}) => {
 				userUpdateCall(privateApi, data, dispatch).then((res) => {
 					if (res !== 200) {
 						setTimeout(() => {
-							clearError(dispatch);
+							dispatch(ClearError());
 							setsuccess(null);
 						}, 5000);
 					}
 				});
 			} else {
 				setTimeout(() => {
-					clearError(dispatch);
+					dispatch(ClearError());
 				}, 5000);
 			}
 		});
 	};
 
 	const uploadFile = async (file, signReq) => {
-		dispatch(UpdateStart());
+		dispatch(StartLoading());
 		try {
 			const res = await axios.put(signReq, file, {
 				onUploadProgress: (progressEvent) => {
@@ -65,13 +65,13 @@ const Update = ({toggleWarning}) => {
 			return res.status;
 		} catch (err) {
 			if (!err?.response) {
-				dispatch(UpdateFailure('No Sever Response'));
+				dispatch(SetError('No Sever Response'));
 				return 500;
 			} else if (err.response?.data) {
-				dispatch(UpdateFailure("profile picture doesn't upload"));
+				dispatch(SetError("profile picture doesn't upload"));
 				return err.response.status;
 			} else {
-				dispatch(UpdateFailure('You are currently offline. Check your internet Connection!'));
+				dispatch(SetError('You are currently offline. Check your internet Connection!'));
 				return 500;
 			}
 		}
@@ -97,14 +97,14 @@ const Update = ({toggleWarning}) => {
 					userUpdateCall(privateApi, data, dispatch).then((res) => {
 						if (res !== 200) {
 							setTimeout(() => {
-								clearError(dispatch);
+								dispatch(ClearError());
 							}, 5000);
 						}
 					});
 				} else {
 					fileInput.current.value = null;
 					setTimeout(() => {
-						clearError(dispatch);
+						dispatch(ClearError());
 					}, 5000);
 					setFile(null);
 					setsignedRequest(null);
@@ -114,7 +114,7 @@ const Update = ({toggleWarning}) => {
 			userUpdateCall(privateApi, data, dispatch).then((res) => {
 				if (res !== 200) {
 					setTimeout(() => {
-						clearError(dispatch);
+						dispatch(ClearError());
 					}, 5000);
 				}
 			});

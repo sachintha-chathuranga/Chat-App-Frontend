@@ -1,9 +1,10 @@
 import React, {useCallback, useState} from 'react';
-import {clearError} from '../../services/apiCalls';
+import {} from '../../services/apiCalls';
 import Update from '../../component/Update';
 import Warnnig from '../../component/Warnnig';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 import './profile.css';
+import { ClearError } from '../../context/AuthContext/AuthActions';
 
 export default function Profile() {
 	const {dispatch} = useAuth();
@@ -12,7 +13,7 @@ export default function Profile() {
 	const toggleWarning = useCallback(() => {
 		console.log('toogle warongn');
 		setisWarning(!isWarning);
-		clearError(dispatch);
+		dispatch(ClearError());
 	}, [isWarning, dispatch]);
 
 	return (

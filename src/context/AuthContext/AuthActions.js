@@ -1,22 +1,26 @@
-export const LoginStart = (userCredintial) => ({
-    type: "LOGIN_START"
-});
-export const UpdateStart = () => ({
-    type: "UPDATE_START"
+export const StartLoading = () => ({
+	type: 'START_LOADING',
 });
 
-export const LoginSuccess = (user) => ({
+export const LoginSuccess = (data) => ({
     type: "LOGIN_SUCCESS",
-    payload: user
+    payload: data
+});
+export const StopLoading = () => ({
+    type: "STOP_LOADING",
+});
+export const UpdateUser = (data) => ({
+    type: "UPDATE_USER",
+    payload: data
+});
+export const UpdateToken = (data) => ({
+    type: "UPDATE_TOKEN",
+    payload: data
 });
 
-export const LoginFailure = (error) => ({
-    type: "LOGIN_FAILURE",
-    payload: error
-});
-export const UpdateFailure = (error) => ({
-    type: "UPDATE_FAILURE",
-    payload: error
+export const SetError = (error) => ({
+	type: 'SET_ERROR',
+	payload: error,
 });
 
 export const LogOut = () => ({

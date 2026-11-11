@@ -1,65 +1,77 @@
+import {getStorageItem, saveToStorage} from '../../services/storage';
 
-const AuthReducer = (state, action) =>{
-    switch(action.type){
-        case "LOGIN_START":
-           
-            return({
-                user: null,
-                isFetching: true,
-                error: null
-            });
+const AuthReducer = (state, action) => {
+	switch (action.type) {
+		case 'START_LOADING':
+			return {
+				...state,
+				isFetching: true,
+			};
 
-        case "UPDATE_START":
-           
-            return({
-                user: state.user,
-                isFetching: true,
-                error: null
-            });
-      
-        case "LOGIN_SUCCESS":
-  
-            return({
-                user: action.payload,
-                isFetching: false,
-                error: null
-            });
-         
-        case "LOGIN_FAILURE":
-    
-            return({
-                user: null,
-                isFetching: false,
-                error: action.payload
-            });
+		case 'STOP_LOADING':
+			return {
+				...state,
+				isFetching: false,
+			};
 
-        case "UPDATE_FAILURE":
+		case 'LOGIN_SUCCESS':
+			return {
+				user: action.payload.user,
+				token: action.payload.token,
+				isFetching: false,
+				error: null,
+			};
 
-            return({
-                user: state.user,
-                isFetching: false,
-                error: action.payload
-            });
+		case 'UPDATE_USER':
+			let oldUser = getStorageItem('local', 'user');
+			oldUser
+				? saveToStorage('local', 'user', action.payload.user)
+				: saveToStorage('session', 'user', action.payload.user);
+			return {
+				...state,
+				user: action.payload.user,
+				isFetching: false,
+				error: null,
+			};
 
-        case "LOG_OUT":
-    
-            return({
-                user: null,
-                isFetching: false,
-                error: null
-            });
-            
-        case "CLEAR_ERROR":
-    
-            return({
-                user: state.user,
-                isFetching: false,
-                error: null
-            });
+		case 'SET_ERROR':
+			return {
+				...state,
+				isFetching: false,
+				error: action.payload,
+			};
 
-        default:
-            return (state);
-    }
-}
+		case 'UPDATE_TOKEN':
+			let user = getStorageItem('local', 'user');
+			user
+				? saveToStorage('local', 'token', action.payload.token)
+				: saveToStorage('session', 'token', action.payload.token);
+			return {
+				...state,
+				token: action.payload.token,
+			};
+
+		case 'LOG_OUT':
+			localStorage.removeItem('user');
+			sessionStorage.removeItem('user');
+			localStorage.removeItem('token');
+			sessionStorage.removeItem('token');
+			return {
+				user: null,
+				token: null,
+				isFetching: false,
+				error: null,
+			};
+
+		case 'CLEAR_ERROR':
+			return {
+				...state,
+				error: null,
+			};
+
+		default:
+			return state;
+	}
+};
 
 export default AuthReducer;

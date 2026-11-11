@@ -1,13 +1,24 @@
-import { UpdateFailure } from "../context/AuthContext/AuthActions";
+import {ClearError, SetError} from '../context/AuthContext/AuthActions';
 
-const handleError = (err,dispatch) => {
+export const handleError = (err, dispatch) => {
 	if (!err?.response) {
-		dispatch(UpdateFailure('Server does not respond!'));
+		dispatch(SetError('Server does not respond!'));
 	} else if (err.response?.data) {
-		dispatch(UpdateFailure(err.response.data));
+		dispatch(SetError(err.response.data));
 	} else {
-		dispatch(UpdateFailure('You are currently offline. Check your internet Connection!'));
+		dispatch(SetError('You are currently offline. Check your internet Connection!'));
 	}
 };
 
-export default handleError;
+export const handleAuthError = (dispatch, error) => {
+	if (!error?.response) {
+		dispatch(SetError('No Sever Response'));
+	} else if (error.response?.data) {
+		dispatch(SetError(error.response.data));
+	} else {
+		dispatch(SetError('You are currently offline. Check your internet Connection!'));
+	}
+	setTimeout(() => {
+		dispatch(ClearError());
+	}, 5000);
+};

@@ -2,12 +2,11 @@ import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
 import {CircularProgress} from '@mui/material';
 import {useRef, useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
-import {clearError, signUpCall} from '../../services/apiCalls';
 import {PF} from '../../config/env';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 
 function SignUp() {
-	const {isFetching, error, dispatch} = useAuth();
+	const {isFetching, error, signUp} = useAuth();
 	const fname = useRef();
 	const lname = useRef();
 	const email = useRef();
@@ -23,14 +22,9 @@ function SignUp() {
 			email: email.current.value.trim(),
 			password: password.current.value.trim(),
 		};
-		signUpCall(user, dispatch).then((res) => {
-			if (res === 200) {
-				navigate('/login');
-			} else {
-				setTimeout(() => {
-					clearError(dispatch);
-				}, 5000);
-			}
+		signUp(user).then((res) => {
+			console.log(res)
+			if (res === 200) navigate('/login');
 		});
 	};
 

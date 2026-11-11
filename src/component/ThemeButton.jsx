@@ -1,7 +1,7 @@
 import {DarkModeOutlined, LightModeOutlined} from '@mui/icons-material';
 import React, {memo, useEffect, useState} from 'react';
 
-function ThemeButton({setShow,type}) {
+function ThemeButton({setShow, type}) {
 	const [theme, setTheme] = useState(() => localStorage.getItem('darkmode') || false);
 
 	useEffect(() => {

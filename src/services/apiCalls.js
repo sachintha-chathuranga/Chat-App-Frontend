@@ -1,93 +1,52 @@
 import axios from 'axios';
 
-import {
-	ClearError,
-	LogOut,
-	LoginFailure,
-	LoginStart,
-	LoginSuccess,
-	UpdateStart,
-} from '../context/AuthContext/AuthActions';
-import handleError from '../utils/errorHandler';
-import { publicApi, tokenApi } from '../config/axios';
+import {publicApi, tokenApi} from '../config/axios';
+import {ClearError, LogOut, SetError, StartLoading, UpdateToken, UpdateUser} from '../context/AuthContext/AuthActions';
+import {handleError} from '../utils/errorHandler';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
 export const getNewToken = async (dispatch) => {
 	try {
 		const res = await tokenApi.put(`auth/update-token`);
-		dispatch(LoginSuccess(res.data));
-		let user = JSON.parse(localStorage.getItem('user'));
-		user
-			? localStorage.setItem('user', JSON.stringify(res.data))
-			: sessionStorage.setItem('user', JSON.stringify(res.data));
-		return res.data.access_token;
+		dispatch(UpdateToken(res.data));
+		return res.data.token;
 	} catch (err) {
 		if (!err?.response) {
-			dispatch(LoginFailure('No Sever Response'));
-			return null;
+			dispatch(SetError('No Sever Response'));
 		} else if (err.response?.data) {
 			alert(err.response.data);
 			dispatch(LogOut());
-			localStorage.removeItem('user');
-			sessionStorage.removeItem('user');
-			return null;
 		} else {
-			dispatch(LoginFailure('You are currently offline. Check your internet Connection!'));
-			return null;
+			dispatch(SetError('You are currently offline. Check your internet Connection!'));
 		}
+		return null;
 	}
 };
 
-export const loginCall = async (userCredintial, rememberMe, dispatch) => {
-	dispatch(LoginStart(userCredintial));
+export const loginCall = async (userCredintial) => {
 	try {
 		const res = await publicApi.post(`auth/sign-in`, userCredintial);
-		dispatch(LoginSuccess(res.data));
-
-		rememberMe
-			? localStorage.setItem('user', JSON.stringify(res.data))
-			: sessionStorage.setItem('user', JSON.stringify(res.data));
-		return res.status;
+		return res;
 	} catch (err) {
-		if (!err?.response) {
-			dispatch(LoginFailure('No Sever Response'));
-			return 500;
-		} else if (err.response?.data) {
-			dispatch(LoginFailure(err.response.data));
-			return err.response.status;
-		} else {
-			dispatch(LoginFailure('You are currently offline. Check your internet Connection!'));
-			return 500;
-		}
+		throw err;
 	}
 };
-export const signUpCall = async (userCredintial, dispatch) => {
-	dispatch(LoginStart());
+
+export const signUpCall = async (userCredintial) => {
 	try {
 		const res = await axios.post(`${API_URL}auth/sign-up`, userCredintial);
-		dispatch(LoginSuccess(res.data));
-		return res.status;
+		return res.data;
 	} catch (err) {
-		if (!err?.response) {
-			dispatch(LoginFailure('No Sever Response'));
-			return 500;
-		} else if (err.response?.data) {
-			dispatch(LoginFailure(err.response.data));
-			return err.response.status;
-		} else {
-			dispatch(LoginFailure('You are currently offline. Check your internet Connection!'));
-			return 500;
-		}
+		throw err;
 	}
 };
+
 export const logOutCall = async (privateApi, dispatch, userId) => {
-	dispatch(UpdateStart());
+	dispatch(StartLoading());
 	try {
 		const res = await privateApi.post(`auth/sign-out`, {userId});
 		dispatch(LogOut());
-		localStorage.removeItem('user');
-		sessionStorage.removeItem('user');
 		return res.status;
 	} catch (err) {
 		handleError(err, dispatch);
@@ -95,14 +54,10 @@ export const logOutCall = async (privateApi, dispatch, userId) => {
 	}
 };
 export const userUpdateCall = async (privateApi, userCredintial, dispatch) => {
-	dispatch(UpdateStart());
+	dispatch(StartLoading());
 	try {
 		const res = await privateApi.put(`users/`, userCredintial);
-		dispatch(LoginSuccess(res.data));
-		let user = JSON.parse(localStorage.getItem('user'));
-		user
-			? localStorage.setItem('user', JSON.stringify(res.data))
-			: sessionStorage.setItem('user', JSON.stringify(res.data));
+		dispatch(UpdateUser(res.data));
 		return res.status;
 	} catch (err) {
 		handleError(err, dispatch);
@@ -110,12 +65,10 @@ export const userUpdateCall = async (privateApi, userCredintial, dispatch) => {
 	}
 };
 export const userDeleteCall = async (privateApi, userCredintial, dispatch) => {
-	dispatch(UpdateStart());
+	dispatch(StartLoading());
 	try {
 		const res = await privateApi.delete(`users/`, {data: userCredintial});
 		dispatch(LogOut());
-		localStorage.removeItem('user');
-		sessionStorage.removeItem('user');
 		return res.status;
 	} catch (err) {
 		handleError(err, dispatch);
@@ -160,7 +113,7 @@ export const fetchMessages = async (privateApi, friend_id) => {
 	}
 };
 export const clearMessages = async (privateApi, friend_id, dispatch) => {
-	dispatch(UpdateStart());
+	dispatch(StartLoading());
 	await privateApi
 		.delete(`messages/messages/clear?friend_id=${friend_id}`)
 		.then((res) => {
@@ -187,15 +140,9 @@ export const fetchAllNotification = async (privateApi) => {
 	}
 };
 
-export const clearError = (dispatch) => {
-	dispatch(ClearError());
-};
-
 export const getSignRequest = async (privateApi, file, dispatch) => {
 	try {
-		const res = await privateApi.get(
-			`aws/sign-s3?file_name=${encodeURIComponent(file.name)}&file_type=${file.type}`
-		);
+		const res = await privateApi.get(`aws/sign-s3?file_name=${encodeURIComponent(file.name)}&file_type=${file.type}`);
 		return res;
 	} catch (err) {
 		handleError(err, dispatch);
