@@ -1,5 +1,5 @@
 import React, {useCallback, useState} from 'react';
-import {clearError} from '../../apiCalls';
+import {clearError} from '../../services/apiCalls';
 import Update from '../../component/Update';
 import Warnnig from '../../component/Warnnig';
 import {useAuth} from '../../context/AuthContext/AuthContext';

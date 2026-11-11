@@ -2,8 +2,8 @@ import {Cancel, PermMedia, VisibilityOffOutlined, VisibilityOutlined} from '@mui
 import {CircularProgress} from '@mui/material';
 import axios from 'axios';
 import React, {memo, useRef, useState} from 'react';
-import {clearError, deletPicture, getSignRequest, userUpdateCall} from '../apiCalls';
-import {PF, imageUrl} from '../constant/env';
+import {clearError, deletPicture, getSignRequest, userUpdateCall} from '../services/apiCalls';
+import {PF, imageUrl} from '../config/env';
 import {UpdateFailure, UpdateStart} from '../context/AuthContext/AuthActions';
 import {useAuth} from '../context/AuthContext/AuthContext';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';

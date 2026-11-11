@@ -11,8 +11,8 @@ import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined
 import {IconButton} from '@mui/material';
 import {memo, useCallback, useEffect, useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
-import {clearError, clearMessages, logOutCall} from '../../apiCalls';
-import {PF, imageUrl} from '../../constant/env';
+import {clearError, clearMessages, logOutCall} from '../../services/apiCalls';
+import {PF, imageUrl} from '../../config/env';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 import {useSocket} from '../../context/SocketContext/SocketContext';
 import {useVideoCall} from '../../context/VideoCallContext/VideoCallContext';

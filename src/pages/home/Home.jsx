@@ -1,6 +1,6 @@
 import {Close, SearchOutlined} from '@mui/icons-material';
 import React, {memo, useCallback, useEffect, useRef, useState} from 'react';
-import {fetchAllNotification, getFriend} from '../../apiCalls';
+import {fetchAllNotification, getFriend} from '../../services/apiCalls';
 import Friend from '../../component/Friend';
 import Header from '../../component/Header/Header';
 import FriendSkeleton from '../../component/Skeletons/Friend/FriendSkeleton';

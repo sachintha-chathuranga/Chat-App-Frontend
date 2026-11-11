@@ -2,7 +2,7 @@ import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
 import {CircularProgress} from '@mui/material';
 import React, {memo, useRef, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import {clearError, userDeleteCall} from '../apiCalls';
+import {clearError, userDeleteCall} from '../services/apiCalls';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';
 import { useAuth } from '../context/AuthContext/AuthContext';
 

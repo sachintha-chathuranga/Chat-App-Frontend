@@ -4,7 +4,7 @@ import React, {memo} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {useVideoCall} from '../../context/VideoCallContext/VideoCallContext';
 import './callNotification.css';
-import { PF, imageUrl } from '../../constant/env';
+import { PF, imageUrl } from '../../config/env';
 
 const CallNotification = () => {
 	const {answerCall, call, incomingCall, outgoingCall, rejectIncommingCall, leaveCall, errorMessage} = useVideoCall();

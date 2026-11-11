@@ -1,7 +1,7 @@
 import {FlashOnRounded, Telegram} from '@mui/icons-material';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {useParams} from 'react-router-dom';
-import {getFriend, readAllMessages} from '../../apiCalls';
+import {getFriend, readAllMessages} from '../../services/apiCalls';
 import Header from '../../component/Header/Header';
 import Incoming from '../../component/Incoming';
 import Outgoing from '../../component/Outgoing';

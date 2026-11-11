@@ -2,9 +2,9 @@ import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
 import {CircularProgress} from '@mui/material';
 import {useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
-import {clearError, loginCall} from '../../apiCalls';
+import {clearError, loginCall} from '../../services/apiCalls';
 import {useAuth} from '../../context/AuthContext/AuthContext';
-import { PF } from '../../constant/env';
+import { PF } from '../../config/env';
 
 export default function Login() {
 	const email = useRef();

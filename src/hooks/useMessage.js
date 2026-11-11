@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {fetchMessages} from '../apiCalls';
+import {fetchMessages} from '../services/apiCalls';
 import useAxiosPrivate from './useAxiosPrivate';
 
 const useMessage = (friend_id, scrolltoBottom) => {

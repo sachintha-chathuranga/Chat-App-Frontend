@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {fetchFriendList, searchFriend} from '../apiCalls';
+import {fetchFriendList, searchFriend} from '../services/apiCalls';
 import useAxiosPrivate from './useAxiosPrivate';
 
 const useFriend = (index, active, isSearch, searchInput) => {

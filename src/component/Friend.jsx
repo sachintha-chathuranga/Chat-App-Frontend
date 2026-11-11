@@ -2,7 +2,7 @@ import {Circle} from '@mui/icons-material';
 import React, {memo, useEffect, useMemo, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {formatDateTime} from '../utils/dateUtils';
-import { PF, imageUrl } from '../constant/env';
+import { PF, imageUrl } from '../config/env';
 
 const Friend = ({notifi, friend}) => {
 	const [notification, setNotification] = useState([]);

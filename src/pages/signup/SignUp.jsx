@@ -2,9 +2,9 @@ import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
 import {CircularProgress} from '@mui/material';
 import {useRef, useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
-import {clearError, signUpCall} from '../../apiCalls';
+import {clearError, signUpCall} from '../../services/apiCalls';
+import {PF} from '../../config/env';
 import {useAuth} from '../../context/AuthContext/AuthContext';
-import { PF } from '../../constant/env';
 
 function SignUp() {
 	const {isFetching, error, dispatch} = useAuth();
@@ -33,7 +33,7 @@ function SignUp() {
 			}
 		});
 	};
-	
+
 	return (
 		<div className="wrapper">
 			<section className="form signup">

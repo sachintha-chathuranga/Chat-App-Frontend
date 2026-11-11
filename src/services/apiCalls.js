@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {publicApi, tokenApi} from './axios';
+
 import {
 	ClearError,
 	LogOut,
@@ -7,8 +7,9 @@ import {
 	LoginStart,
 	LoginSuccess,
 	UpdateStart,
-} from './context/AuthContext/AuthActions';
-import handleError from './utils/errorHandler';
+} from '../context/AuthContext/AuthActions';
+import handleError from '../utils/errorHandler';
+import { publicApi, tokenApi } from '../config/axios';
 
 const API_URL = process.env.REACT_APP_API_URL;
 

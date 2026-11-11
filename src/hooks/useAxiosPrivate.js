@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
-import {getNewToken} from '../apiCalls';
-import {publicApi} from '../axios';
+import {getNewToken} from '../services/apiCalls';
+import {publicApi} from '../config/axios';
 import {useAuth} from '../context/AuthContext/AuthContext';
 
 // Shared between all requests using this module
