@@ -122,67 +122,67 @@ const Home = () => {
 		}
 		setSearch(text);
 	};
+	return <></>
+	// return (
+	// 	// <div className="wrapper">
+	// 		{/* <section className="home" onClick={() => show && setShow(false)}> */}
+	// 			{/* <Header user={user} logUserId={user.user_id} headerType={'home'} /> */}
+	// 			{/* <form
+	// 				className="search"
+	// 				onSubmit={(e) => {
+	// 					e.preventDefault();
+	// 					searchFriends();
+	// 				}}
+	// 			>
+	// 				<input
+	// 					type="text"
+	// 					value={searchInput}
+	// 					onChange={(e) => handleInputChange(e.target.value)}
+	// 					ref={inputElement}
+	// 					placeholder="Enter name to search..."
+	// 				/>
 
-	return (
-		<div className="wrapper">
-			{/* <section className="home" onClick={() => show && setShow(false)}> */}
-				{/* <Header user={user} logUserId={user.user_id} headerType={'home'} /> */}
-				{/* <form
-					className="search"
-					onSubmit={(e) => {
-						e.preventDefault();
-						searchFriends();
-					}}
-				>
-					<input
-						type="text"
-						value={searchInput}
-						onChange={(e) => handleInputChange(e.target.value)}
-						ref={inputElement}
-						placeholder="Enter name to search..."
-					/>
+	// 				{searchInput && (
+	// 					<button type="button" className="clear-btn" onClick={clearSearch}>
+	// 						<Close />
+	// 					</button>
+	// 				)}
 
-					{searchInput && (
-						<button type="button" className="clear-btn" onClick={clearSearch}>
-							<Close />
-						</button>
-					)}
+	// 				<button type="submit" className="search-btn" disabled={!searchInput}>
+	// 					<SearchOutlined />
+	// 				</button>
+	// 			</form> */}
+	// 			{/* <div className="users-list">
+	// 				{error && <div className="error-txt">{error}</div>}
 
-					<button type="submit" className="search-btn" disabled={!searchInput}>
-						<SearchOutlined />
-					</button>
-				</form> */}
-				{/* <div className="users-list">
-					{error && <div className="error-txt">{error}</div>}
+	// 				{!isFetching ? (
+	// 					<>
+	// 						{friends.map((f, i) => {
+	// 							if (friends.length === i + 1) {
+	// 								return (
+	// 									<div key={f.user_id} ref={lastfriendRef}>
+	// 										<Friend notifi={notification} friend={f} />
+	// 									</div>
+	// 								);
+	// 							}
+	// 							return <Friend key={f.user_id} notifi={notification} friend={f} />;
+	// 						})}
 
-					{!isFetching ? (
-						<>
-							{friends.map((f, i) => {
-								if (friends.length === i + 1) {
-									return (
-										<div key={f.user_id} ref={lastfriendRef}>
-											<Friend notifi={notification} friend={f} />
-										</div>
-									);
-								}
-								return <Friend key={f.user_id} notifi={notification} friend={f} />;
-							})}
-
-							{isPaginating && (
-								<div className="loading-container">
-									<CircularProgress style={{color: '#09b309', width: '38px', height: '38px'}} />
-								</div>
-							)}
-						</>
-					) : (
-						skeletonFriends.map((i) => {
-							return <FriendSkeleton key={i} />;
-						})
-					)}
-				</div> */}
-			{/* </section> */}
-		</div>
-	);
+	// 						{isPaginating && (
+	// 							<div className="loading-container">
+	// 								<CircularProgress style={{color: '#09b309', width: '38px', height: '38px'}} />
+	// 							</div>
+	// 						)}
+	// 					</>
+	// 				) : (
+	// 					skeletonFriends.map((i) => {
+	// 						return <FriendSkeleton key={i} />;
+	// 					})
+	// 				)}
+	// 			</div> */}
+	// 		{/* </section> */}
+	// 	{/* </div> */}
+	// );
 };
 
 export default memo(Home);
