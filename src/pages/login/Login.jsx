@@ -27,7 +27,7 @@ export default function Login() {
 		<div className="wrapper">
 			<section className="form login">
 				<header>
-					<img className="logo" src={PF + 'favicon.ico'} alt="Logo" />
+					<img className="logo" src={PF + 'app-logo.png'} alt="Logo" />
 					<h3>Bliss Chat </h3>
 				</header>
 				<form onSubmit={handleSubmit} autoComplete="on">
