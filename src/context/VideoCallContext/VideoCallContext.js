@@ -6,11 +6,13 @@ import {useSocket} from '../SocketContext/SocketContext';
 
 const VideoCallContext = createContext();
 
-// const iceServers = [
-// 	{
-// 		urls: ['stun:stun.1.google.com:19302', 'stun:stun1.1.google.com:19302', 'stun:stun2.1.google.com:19302'],
-// 	},
-// ];
+const peerConfig = {
+	iceServers: [
+		{
+			urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'],
+		},
+	],
+};
 
 const VideoCallContextProvider = ({children}) => {
 	const {user} = useAuth();
@@ -19,6 +21,7 @@ const VideoCallContextProvider = ({children}) => {
 	const userVideo = useRef();
 	const friendVideo = useRef();
 	const connectionRef = useRef();
+	const isLeavingRef = useRef(false);
 	const [call, setCall] = useState({});
 	const [incomingCall, setIncommingCall] = useState(false);
 	const [outgoingCall, setOutgoingCall] = useState(false);
@@ -46,81 +49,91 @@ const VideoCallContextProvider = ({children}) => {
 		}
 		// eslint-disable-next-line
 	}, [outgoingCall]);
+
+	const cleanupCall = useCallback(() => {
+		if (isLeavingRef.current) return;
+
+		isLeavingRef.current = true;
+
+		// Close WebRTC connection
+		if (connectionRef.current) {
+			connectionRef.current.removeAllListeners();
+			connectionRef.current.destroy();
+			connectionRef.current = null;
+		}
+
+		// Stop local media
+		if (stream) {
+			stream.getTracks().forEach((track) => track.stop());
+		}
+
+		// Clear video elements
+		if (userVideo.current) {
+			userVideo.current.srcObject = null;
+		}
+
+		if (friendVideo.current) {
+			friendVideo.current.srcObject = null;
+		}
+
+		// Reset state
+		setStream(null);
+		setRemoteStream(null);
+		setCall({});
+		setIsInVideoCall(false);
+		setIncommingCall(false);
+		setOutgoingCall(false);
+		setIsCallAccepted(false);
+		setErrorMessage('');
+	}, [stream]);
+
 	const leaveCall = useCallback(
 		(type) => {
+			if (isLeavingRef.current) return;
 			if (type !== 'remote') {
-				console.log('send hangup request to socket');
 				socket.emit('hangup', {to: call.user?.user_id, from: user?.user_id});
 			}
-			console.log(call);
-			console.log(isCallAccepted);
+
 			if (!call.isReceivedCall) {
 				if (!isCallAccepted) {
 					setOutgoingCall(false);
 				}
 			}
-			console.log(errorMessage)
-			if (errorMessage) {
-				setErrorMessage(prev => prev='')
-			}
 
-			if (remoteStream) {
-				console.log('clear remote stream');
-				remoteStream.getTracks().forEach((track) => track.stop());
-				setRemoteStream((prev) => (prev = null));
-			}
-			if (friendVideo.current) {
-				console.log('friends Video ref');
-				friendVideo.current.srcObject = null;
-			}
-			if (stream) {
-				console.log('clear my stream');
-				stream.getTracks().forEach((track) => track.stop());
-				setStream((prev) => (prev = null));
-			}
-
-			if (userVideo.current) {
-				console.log('clear userVideo ref');
-				userVideo.current.srcObject = null;
-			}
-			if (connectionRef.current) {
-				connectionRef.current.removeAllListeners('stream');
-				connectionRef.current.removeAllListeners('signal');
-				connectionRef.current.destroy();
-				connectionRef.current = null;
-			}
-
+			setErrorMessage((prev) => (prev = ''));
+			cleanupCall();
 			socket.off('callaccepted');
-			setIsInVideoCall((prev) => (prev = false));
-			setIncommingCall((prev) => (prev = false));
-			setIsCallAccepted((prev) => (prev = false));
-			setCall({});
 		},
-		[socket, stream, call, user, remoteStream, isCallAccepted, errorMessage]
+		[socket, call, user, cleanupCall, isCallAccepted]
 	);
 
 	useEffect(() => {
 		if (!socket) return;
 		console.log('calluser listner calling');
-		socket.on('calluser', ({from, signal}) => {
+		const handleIncommingCall = ({from, signal}) => {
 			if (incomingCall || outgoingCall || isInVideoCall) {
 				socket.emit('busycall', {to: from?.user_id, from: user});
 				return;
 			}
 			console.log('incoming call from ', from.user_id);
-			setIncommingCall((prev) => (prev = true));
-			setCall((prev) => (prev = {isReceivedCall: true, user: from, signal}));
-		});
-		socket.on('hangup', ({from}) => {
-			console.log('hangup call');
+			setIncommingCall(true);
+			setCall({
+				isReceivedCall: true,
+				user: from,
+				signal,
+			});
+		};
+		const handleHangup = () => {
 			leaveCall('remote');
-		});
+		};
+		socket.on('calluser', handleIncommingCall);
+		socket.on('hangup', handleHangup);
 
 		return () => {
-			socket.off('calluser');
-			socket.off('hangup');
+			socket.off('calluser', handleIncommingCall);
+			socket.off('hangup', handleHangup);
 		};
-	}, [socket, incomingCall,outgoingCall,isInVideoCall,leaveCall,user]);
+	}, [socket, incomingCall, outgoingCall, isInVideoCall, leaveCall, user]);
 
 	const rejectIncommingCall = useCallback(() => {
 		setIncommingCall(false);
@@ -170,7 +183,6 @@ const VideoCallContextProvider = ({children}) => {
 		[stream]
 	);
 
-
 	const callUser = useCallback(
 		async (friend, navigate) => {
 			const userStream = await getMeadiaStream();
@@ -182,7 +194,7 @@ const VideoCallContextProvider = ({children}) => {
 					initiator: true,
 					trickle: false,
 					stream: userStream,
-					// config: [iceServers],
+					config: peerConfig,
 				});
 				peer.on('signal', (data) => {
 					setOutgoingCall((prev) => (prev = true));
@@ -194,14 +206,15 @@ const VideoCallContextProvider = ({children}) => {
 				socket.once('callaccepted', ({signal, from}) => {
 					setCall((prev) => ({...prev, signal}));
 					setIsInVideoCall((prev) => (prev = true));
+					isLeavingRef.current = false;
 					setIsCallAccepted((prev) => (prev = true));
 					setOutgoingCall((prev) => (prev = false));
 					navigate(`/video-call/${friend.user_id}`);
 					peer.signal(signal);
 				});
 				socket.once('numberbusy', ({from}) => {
-					setErrorMessage(`${from.fname} in another call!`)
-					setOutgoingCall(prev => prev=false)
+					setErrorMessage(`${from.fname} in another call!`);
+					setOutgoingCall((prev) => (prev = false));
 				});
 				peer.on('stream', (currentStream) => {
 					//whenever friend connect to the ice server, set the incomming friends video stream to caller side friendref
@@ -210,7 +223,7 @@ const VideoCallContextProvider = ({children}) => {
 
 				peer.on('close', () => {
 					console.log('peer connection close');
-					leaveCall();
+					cleanupCall();
 				});
 				peer.on('error', (err) => {
 					if (err.name === 'OperationError') {
@@ -219,13 +232,13 @@ const VideoCallContextProvider = ({children}) => {
 						console.error('Peer error:', err);
 					}
 				});
-
+				isLeavingRef.current = false;
 				connectionRef.current = peer;
 			} catch (error) {
 				console.error(error);
 			}
 		},
-		[socket, getMeadiaStream, user, leaveCall]
+		[socket, getMeadiaStream, user, cleanupCall]
 	);
 
 	const answerCall = useCallback(
@@ -237,7 +250,7 @@ const VideoCallContextProvider = ({children}) => {
 					initiator: false,
 					trickle: false,
 					stream: userStream,
-					// config: [iceServers],
+					config: peerConfig,
 				});
 				peer.on('signal', (data) => {
 					setIncommingCall(false);
