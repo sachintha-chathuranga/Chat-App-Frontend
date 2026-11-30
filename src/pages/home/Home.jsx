@@ -126,8 +126,8 @@ const Home = () => {
 	return (
 		<div className="wrapper">
 			<section className="home" onClick={() => show && setShow(false)}>
-				<Header user={user} logUserId={user.user_id} headerType={'home'} />
-				<form
+				{/* <Header user={user} logUserId={user.user_id} headerType={'home'} /> */}
+				{/* <form
 					className="search"
 					onSubmit={(e) => {
 						e.preventDefault();
@@ -151,8 +151,8 @@ const Home = () => {
 					<button type="submit" className="search-btn" disabled={!searchInput}>
 						<SearchOutlined />
 					</button>
-				</form>
-				<div className="users-list">
+				</form> */}
+				{/* <div className="users-list">
 					{error && <div className="error-txt">{error}</div>}
 
 					{!isFetching ? (
@@ -179,7 +179,7 @@ const Home = () => {
 							return <FriendSkeleton key={i} />;
 						})
 					)}
-				</div>
+				</div> */}
 			</section>
 		</div>
 	);
