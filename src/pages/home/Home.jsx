@@ -1,4 +1,5 @@
 import {Close, SearchOutlined} from '@mui/icons-material';
+import {CircularProgress} from '@mui/material';
 import React, {memo, useCallback, useEffect, useRef, useState} from 'react';
 import Friend from '../../component/Friend';
 import Header from '../../component/Header/Header';
@@ -9,7 +10,6 @@ import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import useFriend from '../../hooks/useFriend';
 import {fetchAllNotification, getFriend} from '../../services/apiCalls';
 import './home.css';
-import { CircularProgress } from '@mui/material';
 
 const Home = () => {
 	const privateApi = useAxiosPrivate();
@@ -122,67 +122,67 @@ const Home = () => {
 		}
 		setSearch(text);
 	};
-	return <></>
-	// return (
-	// 	// <div className="wrapper">
-	// 		{/* <section className="home" onClick={() => show && setShow(false)}> */}
-	// 			{/* <Header user={user} logUserId={user.user_id} headerType={'home'} /> */}
-	// 			{/* <form
-	// 				className="search"
-	// 				onSubmit={(e) => {
-	// 					e.preventDefault();
-	// 					searchFriends();
-	// 				}}
-	// 			>
-	// 				<input
-	// 					type="text"
-	// 					value={searchInput}
-	// 					onChange={(e) => handleInputChange(e.target.value)}
-	// 					ref={inputElement}
-	// 					placeholder="Enter name to search..."
-	// 				/>
 
-	// 				{searchInput && (
-	// 					<button type="button" className="clear-btn" onClick={clearSearch}>
-	// 						<Close />
-	// 					</button>
-	// 				)}
+	return (
+		<div className="wrapper">
+			<section className="home" onClick={() => show && setShow(false)}>
+				<Header user={user} logUserId={user.user_id} headerType={'home'} />
+				<form
+					className="search"
+					onSubmit={(e) => {
+						e.preventDefault();
+						searchFriends();
+					}}
+				>
+					<input
+						type="text"
+						value={searchInput}
+						onChange={(e) => handleInputChange(e.target.value)}
+						ref={inputElement}
+						placeholder="Enter name to search..."
+					/>
 
-	// 				<button type="submit" className="search-btn" disabled={!searchInput}>
-	// 					<SearchOutlined />
-	// 				</button>
-	// 			</form> */}
-	// 			{/* <div className="users-list">
-	// 				{error && <div className="error-txt">{error}</div>}
+					{searchInput && (
+						<button type="button" className="clear-btn" onClick={clearSearch}>
+							<Close />
+						</button>
+					)}
 
-	// 				{!isFetching ? (
-	// 					<>
-	// 						{friends.map((f, i) => {
-	// 							if (friends.length === i + 1) {
-	// 								return (
-	// 									<div key={f.user_id} ref={lastfriendRef}>
-	// 										<Friend notifi={notification} friend={f} />
-	// 									</div>
-	// 								);
-	// 							}
-	// 							return <Friend key={f.user_id} notifi={notification} friend={f} />;
-	// 						})}
+					<button type="submit" className="search-btn" disabled={!searchInput}>
+						<SearchOutlined />
+					</button>
+				</form>
+				<div className="users-list">
+					{error && <div className="error-txt">{error}</div>}
 
-	// 						{isPaginating && (
-	// 							<div className="loading-container">
-	// 								<CircularProgress style={{color: '#09b309', width: '38px', height: '38px'}} />
-	// 							</div>
-	// 						)}
-	// 					</>
-	// 				) : (
-	// 					skeletonFriends.map((i) => {
-	// 						return <FriendSkeleton key={i} />;
-	// 					})
-	// 				)}
-	// 			</div> */}
-	// 		{/* </section> */}
-	// 	{/* </div> */}
-	// );
+					{!isFetching ? (
+						<>
+							{friends.map((f, i) => {
+								if (friends.length === i + 1) {
+									return (
+										<div key={f.user_id} ref={lastfriendRef}>
+											<Friend notifi={notification} friend={f} />
+										</div>
+									);
+								}
+								return <Friend key={f.user_id} notifi={notification} friend={f} />;
+							})}
+
+							{isPaginating && (
+								<div className="loading-container">
+									<CircularProgress style={{color: '#09b309', width: '38px', height: '38px'}} />
+								</div>
+							)}
+						</>
+					) : (
+						skeletonFriends.map((i) => {
+							return <FriendSkeleton key={i} />;
+						})
+					)}
+				</div>
+			</section>
+		</div>
+	);
 };
 
 export default memo(Home);
