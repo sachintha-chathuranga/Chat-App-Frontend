@@ -115,6 +115,7 @@ const VideoCallContextProvider = ({children}) => {
 				socket.emit('busycall', {to: from?.user_id, from: user});
 				return;
 			}
+			alert("incomingcall from freind");
 			console.log('incoming call from ', from.user_id);
 			setIncommingCall(true);
 			setCall({
