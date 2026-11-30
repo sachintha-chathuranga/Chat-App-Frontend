@@ -125,7 +125,7 @@ const Home = () => {
 
 	return (
 		<div className="wrapper">
-			<section className="home" onClick={() => show && setShow(false)}>
+			{/* <section className="home" onClick={() => show && setShow(false)}> */}
 				{/* <Header user={user} logUserId={user.user_id} headerType={'home'} /> */}
 				{/* <form
 					className="search"
@@ -180,7 +180,7 @@ const Home = () => {
 						})
 					)}
 				</div> */}
-			</section>
+			{/* </section> */}
 		</div>
 	);
 };
