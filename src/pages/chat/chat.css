@@ -117,7 +117,7 @@
 	.typing-area input {
 		height: 42px;
 		width: 100%;
-		font-size: 15px;
+		font-size: 16px;
 		border-radius: 3px 0 0 3px;
 	}
 	.typing-area button.message-btn {

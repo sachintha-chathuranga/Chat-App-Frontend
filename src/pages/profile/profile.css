@@ -172,7 +172,7 @@
 	}
 	.profile form .field label {
 		margin-bottom: 5px;
-		font-size: 15px;
+		font-size: 16px;
 	}
 	.profile form .input input {
 		border-radius: 3px;
@@ -180,11 +180,11 @@
 	.profile form .button button {
 		margin-top: 30px;
 		height: 40px;
-		font-size: 15px;
+		font-size: 16px;
 		border-radius: 3px;
 	}
 	.profile .account-details .field label {
-		font-size: 15px;
+		font-size: 16px;
 	}
 	.profile .account-details .field span {
 		font-size: 14px;
@@ -203,7 +203,7 @@
 	}
 
 	.profile .shareOptionText {
-		font-size: 15px;
+		font-size: 16px;
 	}
 
 }
