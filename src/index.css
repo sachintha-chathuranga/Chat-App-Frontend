@@ -76,7 +76,8 @@ body {
 	align-items: center;
 	justify-content: center;
 	min-height: 100vh;
-	background: var(--background-color);
+	/* background: var(--background-color); */
+	background: 'red'
 }
 #root > #theme-switch {
 	height: 50px;
