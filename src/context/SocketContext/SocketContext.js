@@ -1,7 +1,7 @@
 import {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {io} from 'socket.io-client';
+import {SOCKET_URL} from '../../config/env';
 import {useAuth} from '../AuthContext/AuthContext';
-const SOCKET_URL = process.env.REACT_APP_API_SOCKET_URL;
 
 const SocketContext = createContext();
 

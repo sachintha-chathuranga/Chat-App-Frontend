@@ -3,8 +3,7 @@ import axios from 'axios';
 import {publicApi, tokenApi} from '../config/axios';
 import {ClearError, LogOut, SetError, StartLoading, UpdateToken, UpdateUser} from '../context/AuthContext/AuthActions';
 import {handleError} from '../utils/errorHandler';
-
-const API_URL = process.env.REACT_APP_API_URL;
+import { API_URL } from '../config/env';
 
 export const getNewToken = async (dispatch) => {
 	try {
