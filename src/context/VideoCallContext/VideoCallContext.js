@@ -9,7 +9,7 @@ const VideoCallContext = createContext();
 const peerConfig = {
 	iceServers: [
 		{
-			urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'],
+			urls: ['stun:stun.l.google.com:19302'],
 		},
 	],
 };
@@ -21,7 +21,6 @@ const VideoCallContextProvider = ({children}) => {
 	const userVideo = useRef();
 	const friendVideo = useRef();
 	const connectionRef = useRef();
-	const isLeavingRef = useRef(false);
 	const [call, setCall] = useState({});
 	const [incomingCall, setIncommingCall] = useState(false);
 	const [outgoingCall, setOutgoingCall] = useState(false);
@@ -51,9 +50,6 @@ const VideoCallContextProvider = ({children}) => {
 	}, [outgoingCall]);
 
 	const cleanupCall = useCallback(() => {
-		if (isLeavingRef.current) return;
-
-		isLeavingRef.current = true;
 
 		// Close WebRTC connection
 		if (connectionRef.current) {
@@ -89,7 +85,6 @@ const VideoCallContextProvider = ({children}) => {
 
 	const leaveCall = useCallback(
 		(type) => {
-			if (isLeavingRef.current) return;
 			if (type !== 'remote') {
 				socket.emit('hangup', {to: call.user?.user_id, from: user?.user_id});
 			}
@@ -207,7 +202,6 @@ const VideoCallContextProvider = ({children}) => {
 				socket.once('callaccepted', ({signal, from}) => {
 					setCall((prev) => ({...prev, signal}));
 					setIsInVideoCall((prev) => (prev = true));
-					isLeavingRef.current = false;
 					setIsCallAccepted((prev) => (prev = true));
 					setOutgoingCall((prev) => (prev = false));
 					navigate(`/video-call/${friend.user_id}`);
@@ -233,7 +227,6 @@ const VideoCallContextProvider = ({children}) => {
 						console.error('Peer error:', err);
 					}
 				});
-				isLeavingRef.current = false;
 				connectionRef.current = peer;
 			} catch (error) {
 				console.error(error);
