@@ -262,10 +262,10 @@ form .name-details .field:last-child {
 }
 
 @media only screen and (max-width: 500px) {
-	body {
+	/* body {
 		max-width: 100%;
 		min-height: 100%;
-	}
+	} */
 	#root {
 		min-height: 100%;
 	}
