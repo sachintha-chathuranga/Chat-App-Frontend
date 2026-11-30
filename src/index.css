@@ -76,8 +76,7 @@ body {
 	align-items: center;
 	justify-content: center;
 	min-height: 100vh;
-	/* background: var(--background-color); */
-	background: 'red'
+	background: var(--background-color);
 }
 #root > #theme-switch {
 	height: 50px;
@@ -264,11 +263,13 @@ form .name-details .field:last-child {
 
 @media only screen and (max-width: 500px) {
 	body {
-		min-height: 100%;
+		/* min-height: 100%; */
+		background: var(--base-color);
 	}
+	/*
 	#root {
 		min-height: 100%;
-	}
+	} */
 	.wrapper {
 		width: 100vw;
 		position: fixed;
