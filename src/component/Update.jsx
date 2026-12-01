@@ -3,7 +3,7 @@ import {CircularProgress} from '@mui/material';
 import axios from 'axios';
 import React, {memo, useRef, useState} from 'react';
 import {PF, imageUrl} from '../config/env';
-import {ClearError, StartLoading, SetError} from '../context/AuthContext/AuthActions';
+import {ClearError, SetError, StartLoading} from '../context/AuthContext/AuthActions';
 import {useAuth} from '../context/AuthContext/AuthContext';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';
 import {deletPicture, getSignRequest, userUpdateCall} from '../services/apiCalls';
@@ -204,11 +204,16 @@ const Update = ({toggleWarning}) => {
 					</div>
 					<div className="field input">
 						<label>Email Address</label>
-						<input type="email" ref={email} placeholder={user.email} />
+						<input type="email" ref={email} placeholder={user.email} autoComplete="false" />
 					</div>
 					<div className="field input">
 						<label>Password</label>
-						<input type={isActive ? 'text' : 'password'} ref={password} placeholder="Enter new password" />
+						<input
+							type={isActive ? 'text' : 'password'}
+							ref={password}
+							placeholder="Enter new password"
+							autoComplete="false"
+						/>
 
 						{isActive ? (
 							<VisibilityOffOutlined className={'svg active'} onClick={() => setisActive(!isActive)} />

@@ -5,7 +5,7 @@ import Friend from '../../component/Friend';
 import Header from '../../component/Header/Header';
 import FriendSkeleton from '../../component/Skeletons/Friend/FriendSkeleton';
 import {useAuth} from '../../context/AuthContext/AuthContext';
-import {useSocket} from '../../context/SocketContext/SocketContext';
+import {useSocketMessage} from '../../context/MessageContext/MessageContext';
 import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import useFriend from '../../hooks/useFriend';
 import {fetchAllNotification, getFriend} from '../../services/apiCalls';
@@ -13,16 +13,15 @@ import './home.css';
 
 const Home = () => {
 	const privateApi = useAxiosPrivate();
-
-	const {socket, isConnected} = useSocket();
+	const {socketMessage, setSocketMessage} = useSocketMessage();
 	const {user} = useAuth();
 	const [active, setActive] = useState(false);
 	const [isSearch, setIsSearch] = useState(false);
 	const [searchInput, setSearch] = useState('');
 	const inputElement = useRef();
 	const [show, setShow] = useState(false);
-	const [notification, setNotification] = useState([]);
 	const [index, setindex] = useState(1);
+	const [notification, setNotification] = useState([]);
 	const {friends, setfriend, isFetching, error, sethasMore, hasMore, isPaginating} = useFriend(
 		index,
 		active,
@@ -30,17 +29,13 @@ const Home = () => {
 		searchInput
 	);
 	const skeletonFriends = [0, 1, 2, 3, 4];
-	const friendsRef = useRef(null);
 
 	useEffect(() => {
 		fetchAllNotification(privateApi).then((data) => {
 			data && data.length !== 0 && setNotification(data);
 		});
+		// eslint-disable-next-line
 	}, [privateApi]);
-
-	useEffect(() => {
-		friendsRef.current = friends;
-	}, [friends]);
 
 	// For the Pagination
 	const intObserver = useRef();
@@ -70,28 +65,23 @@ const Home = () => {
 	);
 
 	useEffect(() => {
-		console.log('Socket At Home: ' + socket);
-		if (!socket || !isConnected) return;
-		console.log('HomeScreen getMessage listening...');
-		const handleMessage = (data) => {
-			console.log('Message Comming Background');
-			const sender = friendsRef.current.find((f) => parseInt(f.user_id) === parseInt(data.sender_id));
-			setNotification((prev) => [...prev, data]);
-			if (!sender) {
-				console.log('fetch friend');
-				getFriend(privateApi, data.sender_id).then((friend) => {
-					friend && setfriend((list) => [friend, ...list]);
-				});
+		if (!socketMessage || !friends) return;
+		setNotification((prev) => {
+			if (!prev.find((noti) => noti.id === socketMessage.id)) {
+				return [...prev, socketMessage];
 			}
-		};
-		socket.on('getMessage', handleMessage);
+			return prev;
+		});
+		const sender = friends.find((f) => parseInt(f.user_id) === parseInt(socketMessage.sender_id));
+		if (!sender) {
+			getFriend(privateApi, socketMessage.sender_id).then((friend) => {
+				friend && setfriend((list) => [friend, ...list]);
+			});
+		}
+		setSocketMessage(null);
 
-		return () => {
-			console.log('Home getMessage listner Off');
-			socket?.off('getMessage', handleMessage);
-		};
 		// eslint-disable-next-line
-	}, [socket, isConnected]);
+	}, [socketMessage, friends]);
 
 	const fetchFriendList = () => {
 		setfriend([]);
@@ -157,7 +147,7 @@ const Home = () => {
 
 					{!isFetching ? (
 						<>
-							{friends.map((f, i) => {
+							{friends?.map((f, i) => {
 								if (friends.length === i + 1) {
 									return (
 										<div key={f.user_id} ref={lastfriendRef}>

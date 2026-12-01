@@ -1,14 +1,15 @@
 import {FlashOnRounded, Telegram} from '@mui/icons-material';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {useParams} from 'react-router-dom';
-import {getFriend, readAllMessages} from '../../services/apiCalls';
 import Header from '../../component/Header/Header';
 import Incoming from '../../component/Incoming';
 import Outgoing from '../../component/Outgoing';
 import {useAuth} from '../../context/AuthContext/AuthContext';
+import {useSocketMessage} from '../../context/MessageContext/MessageContext';
 import {useSocket} from '../../context/SocketContext/SocketContext';
 import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import useMessage from '../../hooks/useMessage';
+import {getFriend, readAllMessages} from '../../services/apiCalls';
 import './chat.css';
 
 const skeletonMessages = [
@@ -23,12 +24,14 @@ export default function Chat() {
 	console.log('chat render');
 	const {user} = useAuth();
 	const {socket, isConnected} = useSocket();
+	const {socketMessage, setSocketMessage} = useSocketMessage();
 	const [friend, setFriend] = useState({});
 	const params = useParams();
 	const [inputMsg, setinputMsg] = useState('');
 	const chatBox = useRef(null);
 	const privateApi = useAxiosPrivate();
 	const [isFriendFetching, setIsFriendFetching] = useState(FlashOnRounded);
+	const [sendingMessage, setSendingMessage] = useState(false);
 
 	const scrollToBottom = useCallback(() => {
 		if (chatBox.current) {
@@ -53,50 +56,38 @@ export default function Chat() {
 	}, [params.friend_id, scrollToBottom]);
 
 	useEffect(() => {
-		if (!socket || !isConnected) return;
-		const handleMessage = (data) => {
-			if (data.sender_id === friend.user_id) {
-				setMessages((prev) => [...prev, data]);
-			}
-		};
-		console.log('ChatScreen listning for messages...');
-		socket.on('getMessage', handleMessage);
+		if (!socketMessage) return;
 
-		return () => {
-			console.log('ChatScreen listener Off');
-			socket.off('getMessage', handleMessage);
-		};
+		if (socketMessage.sender_id === friend.user_id) {
+			setMessages((prev) => [...prev, socketMessage]);
+		}
+		setSocketMessage(null);
+
 		// eslint-disable-next-line
-	}, [socket, friend.user_id, isConnected]);
+	}, [socketMessage]);
 
 	useEffect(() => {
 		scrollToBottom();
 	}, [messages, scrollToBottom]);
 
-	const handleSubmit = (e) => {
-		e.preventDefault();
+	const sendMessage = async () => {
+		if (!inputMsg || !socket || !isConnected) return;
 		const msg = {
 			sender_id: user.user_id,
 			receiver_id: friend.user_id,
 			message: inputMsg,
 			createdAt: Date.now(),
 		};
-		// if(inputMsg.match(/^[\da-fA-F]{4,5}$/)){
-		//     let emoji = inputMsg.padStart(5,'O');
-		//     emoji = String.fromCharCode(parseInt(emoji, 16));
-		//     msg.message = emoji;
-		// }
-		const sendMessage = async () => {
-			try {
-				const res = await privateApi.post(`messages/message`, JSON.stringify(msg));
-				socket?.emit('sendMessage', res.data);
-				setMessages((prev) => [...prev, res.data]);
-				setinputMsg('');
-			} catch (err) {
-				console.log(err);
-			}
-		};
-		inputMsg && sendMessage();
+		try {
+			setSendingMessage(true);
+			const res = await privateApi.post(`messages/message`, JSON.stringify(msg));
+			socket?.emit('sendMessage', res.data);
+			setSendingMessage(false);
+			setMessages((prev) => [...prev, res.data]);
+			setinputMsg('');
+		} catch (err) {
+			console.log(err);
+		}
 	};
 
 	return (
@@ -137,7 +128,7 @@ export default function Chat() {
 						)
 					)}
 				</div>
-				<form onSubmit={handleSubmit} className="typing-area" autoComplete="off">
+				<div className="typing-area">
 					<input
 						type="text"
 						value={inputMsg}
@@ -145,10 +136,10 @@ export default function Chat() {
 						className="input-field"
 						placeholder="Type a message here..."
 					/>
-					<button className="message-btn" type="submit">
+					<button disabled={sendingMessage} onClick={sendMessage} className="message-btn" type="submit">
 						<Telegram />
 					</button>
-				</form>
+				</div>
 			</section>
 		</div>
 	);

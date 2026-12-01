@@ -2,13 +2,13 @@ import {Call, CallEnd, Close} from '@mui/icons-material';
 import {IconButton} from '@mui/material';
 import React, {memo} from 'react';
 import {useNavigate} from 'react-router-dom';
+import {PF, imageUrl} from '../../config/env';
 import {useVideoCall} from '../../context/VideoCallContext/VideoCallContext';
 import './callNotification.css';
-import { PF, imageUrl } from '../../config/env';
 
 const CallNotification = () => {
 	const {answerCall, call, incomingCall, outgoingCall, rejectIncommingCall, leaveCall, errorMessage} = useVideoCall();
-	
+
 	const navigate = useNavigate();
 
 	const takeCall = () => {

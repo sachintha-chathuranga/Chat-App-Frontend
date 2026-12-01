@@ -50,7 +50,6 @@ const VideoCallContextProvider = ({children}) => {
 	}, [outgoingCall]);
 
 	const cleanupCall = useCallback(() => {
-
 		// Close WebRTC connection
 		if (connectionRef.current) {
 			connectionRef.current.removeAllListeners();
@@ -120,11 +119,11 @@ const VideoCallContextProvider = ({children}) => {
 		const handleHangup = () => {
 			leaveCall('remote');
 		};
-		socket.on('calluser', handleIncommingCall);
+		socket.on('incomingcall', handleIncommingCall);
 		socket.on('hangup', handleHangup);
 
 		return () => {
-			socket.off('calluser', handleIncommingCall);
+			socket.off('incomingcall', handleIncommingCall);
 			socket.off('hangup', handleHangup);
 		};
 	}, [socket, incomingCall, outgoingCall, isInVideoCall, leaveCall, user]);

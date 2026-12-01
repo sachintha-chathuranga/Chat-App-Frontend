@@ -3,7 +3,7 @@ import {fetchFriendList, searchFriend} from '../services/apiCalls';
 import useAxiosPrivate from './useAxiosPrivate';
 
 const useFriend = (index, active, isSearch, searchInput) => {
-	const [friends, setfriend] = useState([]);
+	const [friends, setfriend] = useState(null);
 	const [isFetching, setIsFetching] = useState(false);
 	const [isPaginating, setIsPaginating] = useState(false);
 	const [error, seterror] = useState(null);
@@ -12,7 +12,7 @@ const useFriend = (index, active, isSearch, searchInput) => {
 
 	useEffect(() => {
 		//appending to current friendlist
-		if (friends.length >= 15) {
+		if (friends?.length >= 15) {
 			setIsPaginating(true);
 			isSearch
 				? searchFriend(privateApi, index, searchInput)

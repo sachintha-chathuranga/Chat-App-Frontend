@@ -2,23 +2,23 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import {AuthProvider} from './context/AuthContext/AuthContext';
+import {SocketMessageProvider} from './context/MessageContext/MessageContext';
 import {SocketProvider} from './context/SocketContext/SocketContext';
 import {VideoCallProvider} from './context/VideoCallContext/VideoCallContext';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
-import process from 'process';
-window.process = process;
-
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
 	// <React.StrictMode>
-		<AuthProvider>
-			<SocketProvider>
+	<AuthProvider>
+		<SocketProvider>
+			<SocketMessageProvider>
 				<VideoCallProvider>
 					<App />
 				</VideoCallProvider>
-			</SocketProvider>
-		</AuthProvider>
+			</SocketMessageProvider>
+		</SocketProvider>
+	</AuthProvider>
 	// </React.StrictMode>
 );
 

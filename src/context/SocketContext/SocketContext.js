@@ -19,7 +19,7 @@ const SocketContextProvider = ({children}) => {
 		if (!token) return;
 		// Prevent duplicate connections
 		if (socket?.connected) return;
-		console.log('ConnectSocket Called');
+		console.log('Creating new Scocket...');
 
 		// Disconnect an old socket if necessary
 		socket?.disconnect();

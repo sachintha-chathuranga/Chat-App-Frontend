@@ -24,9 +24,7 @@ const VideoPlayer = () => {
 	}, [remoteStream]);
 
 	const toggleUserScreen = (isUser) => {
-		if (isUser && !isUserFullscreen) {
-			setIsUserFullscreen((prev) => !prev);
-		} else if (!isUser && isUserFullscreen) {
+		if ((isUser && !isUserFullscreen) || (!isUser && isUserFullscreen)) {
 			setIsUserFullscreen((prev) => !prev);
 		}
 	};
