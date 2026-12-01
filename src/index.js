@@ -7,7 +7,12 @@ import {SocketProvider} from './context/SocketContext/SocketContext';
 import {VideoCallProvider} from './context/VideoCallContext/VideoCallContext';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
+import process from 'process';
 const root = ReactDOM.createRoot(document.getElementById('root'));
+
+// this is important line to WebRTC peer to peer connection don't remove it
+window.process = process;
+
 root.render(
 	// <React.StrictMode>
 	<AuthProvider>

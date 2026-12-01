@@ -30,6 +30,8 @@ const VideoCallContextProvider = ({children}) => {
 	const [stream, setStream] = useState(null);
 	const [remoteStream, setRemoteStream] = useState(null);
 	const {playincommingRingtone, stopIncommingRingtone, playOutgoingRingtone, stopOutgoingRingtone} = useRigingTone();
+	const callListenersRef = useRef({});
+	const streamRef = useRef(null);
 
 	useEffect(() => {
 		if (incomingCall) {
@@ -50,17 +52,32 @@ const VideoCallContextProvider = ({children}) => {
 	}, [outgoingCall]);
 
 	const cleanupCall = useCallback(() => {
-		// Close WebRTC connection
-		if (connectionRef.current) {
-			connectionRef.current.removeAllListeners();
-			connectionRef.current.destroy();
-			connectionRef.current = null;
+		// Remove pending socket listeners
+		const {handleCallAccepted, handleNumberBusy} = callListenersRef.current;
+
+		if (handleCallAccepted) {
+			socket?.off('callaccepted', handleCallAccepted);
+		}
+
+		if (handleNumberBusy) {
+			socket?.off('numberbusy', handleNumberBusy);
+		}
+		callListenersRef.current = {};
+		// Destroy WebRTC peer
+		const peer = connectionRef.current;
+
+		connectionRef.current = null;
+
+		if (peer && !peer.destroyed) {
+			peer.destroy();
 		}
 
 		// Stop local media
-		if (stream) {
-			stream.getTracks().forEach((track) => track.stop());
+		if (streamRef.current) {
+			streamRef.current.getTracks().forEach((track) => track.stop());
+			streamRef.current = null;
 		}
+		setStream(null);
 
 		// Clear video elements
 		if (userVideo.current) {
@@ -80,7 +97,7 @@ const VideoCallContextProvider = ({children}) => {
 		setOutgoingCall(false);
 		setIsCallAccepted(false);
 		setErrorMessage('');
-	}, [stream]);
+	}, [socket]);
 
 	const leaveCall = useCallback(
 		(type) => {
@@ -97,12 +114,12 @@ const VideoCallContextProvider = ({children}) => {
 			setErrorMessage((prev) => (prev = ''));
 			cleanupCall();
 		},
-		[socket, call, user, cleanupCall, isCallAccepted]
+		[socket, call, user?.user_id, cleanupCall, isCallAccepted]
 	);
 
 	useEffect(() => {
 		if (!socket) return;
-		console.log('calluser listner calling');
+		console.log('incommingCall listenning...');
 		const handleIncommingCall = ({from, signal}) => {
 			if (incomingCall || outgoingCall || isInVideoCall) {
 				socket.emit('busycall', {to: from?.user_id, from: user});
@@ -123,6 +140,7 @@ const VideoCallContextProvider = ({children}) => {
 		socket.on('hangup', handleHangup);
 
 		return () => {
+			// this cleanup function call every dependancy change
 			socket.off('incomingcall', handleIncommingCall);
 			socket.off('hangup', handleHangup);
 		};
@@ -151,7 +169,8 @@ const VideoCallContextProvider = ({children}) => {
 					},
 					audio: true,
 				});
-				setStream((prev) => (prev = localStream));
+				streamRef.current = localStream;
+				setStream(localStream);
 
 				return localStream;
 			} catch (err) {
@@ -189,6 +208,7 @@ const VideoCallContextProvider = ({children}) => {
 					stream: userStream,
 					config: peerConfig,
 				});
+				connectionRef.current = peer;
 				peer.on('signal', (data) => {
 					setOutgoingCall((prev) => (prev = true));
 					setCall({isReceivedCall: false, user: friend});
@@ -196,26 +216,42 @@ const VideoCallContextProvider = ({children}) => {
 					socket.emit('calluser', {userToCall: parseInt(friend.user_id), signalData: data, from: user});
 				});
 				// store friend's singnal in caller side iceservers
-				socket.once('callaccepted', ({signal, from}) => {
+				const handleCallAccepted = ({signal, from}) => {
+					if (peer.destroyed || connectionRef.current !== peer) {
+						console.warn('Ignoring signal: peer is no longer active');
+						return;
+					}
+
 					setCall((prev) => ({...prev, signal}));
-					setIsInVideoCall((prev) => (prev = true));
-					setIsCallAccepted((prev) => (prev = true));
-					setOutgoingCall((prev) => (prev = false));
+					setIsInVideoCall(true);
+					setIsCallAccepted(true);
+					setOutgoingCall(false);
 					navigate(`/video-call/${friend.user_id}`);
 					peer.signal(signal);
-				});
-				socket.once('numberbusy', ({from}) => {
+				};
+				const handleNumberBusy = ({from}) => {
+					if (connectionRef.current !== peer || peer.destroyed) return;
 					setErrorMessage(`${from.fname} in another call!`);
 					setOutgoingCall((prev) => (prev = false));
-				});
+					cleanupCall();
+				};
+				socket.on('callaccepted', handleCallAccepted);
+				socket.on('numberbusy', handleNumberBusy);
+				callListenersRef.current = {
+					handleCallAccepted,
+					handleNumberBusy,
+				};
 				peer.on('stream', (currentStream) => {
 					//whenever friend connect to the ice server, set the incomming friends video stream to caller side friendref
 					setRemoteStream((prev) => (prev = currentStream));
 				});
 
 				peer.on('close', () => {
-					console.log('peer connection close');
-					cleanupCall();
+					console.log('peer connection closed');
+
+					if (connectionRef.current === peer) {
+						cleanupCall();
+					}
 				});
 				peer.on('error', (err) => {
 					if (err.name === 'OperationError') {
@@ -224,7 +260,6 @@ const VideoCallContextProvider = ({children}) => {
 						console.error('Peer error:', err);
 					}
 				});
-				connectionRef.current = peer;
 			} catch (error) {
 				console.error(error);
 			}
@@ -243,6 +278,7 @@ const VideoCallContextProvider = ({children}) => {
 					stream: userStream,
 					config: peerConfig,
 				});
+				connectionRef.current = peer;
 				peer.on('signal', (data) => {
 					setIncommingCall(false);
 					setIsInVideoCall(true);
@@ -262,17 +298,17 @@ const VideoCallContextProvider = ({children}) => {
 				});
 				peer.on('close', () => {
 					console.log('peer connection closed');
-					leaveCall();
+
+					if (connectionRef.current === peer) {
+						cleanupCall();
+					}
 				});
-
 				peer.signal(call.signal);
-
-				connectionRef.current = peer;
 			} catch (error) {
 				console.error(error);
 			}
 		},
-		[socket, call, getMeadiaStream, user?.user_id, leaveCall]
+		[socket, call, getMeadiaStream, user?.user_id, cleanupCall]
 	);
 
 	return (

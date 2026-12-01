@@ -35,7 +35,7 @@ const Home = () => {
 			data && data.length !== 0 && setNotification(data);
 		});
 		// eslint-disable-next-line
-	}, [privateApi]);
+	}, []);
 
 	// For the Pagination
 	const intObserver = useRef();
