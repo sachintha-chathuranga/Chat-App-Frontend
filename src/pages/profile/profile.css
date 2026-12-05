@@ -60,13 +60,14 @@
 .profile form .input .svg {
 	position: absolute;
 	right: 15px;
-	color: var(--secondary-text);
+
+	color: var(--third-text);
 	top: 70%;
 	transform: translateY(-50%);
 	cursor: pointer;
 }
 .profile form .input .svg.active {
-	color: var(--text-color);
+	color: var(--input-placeholder-text);
 	content: '\f070';
 }
 .profile .account-details {
@@ -194,7 +195,6 @@
 		border-radius: 3px;
 	}
 
-
 	.profile #selected-img {
 		width: 50px;
 	}
@@ -205,5 +205,4 @@
 	.profile .shareOptionText {
 		font-size: 16px;
 	}
-
 }

@@ -9,6 +9,11 @@ to = "/"
 status = 200
 
 [[redirects]]
+from = "/verify-email"
+to = "/"
+status = 200
+
+[[redirects]]
 from = "/profile"
 to = "/"
 status = 200

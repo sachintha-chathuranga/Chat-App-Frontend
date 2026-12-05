@@ -3,24 +3,42 @@ import {useRef, useState} from 'react';
 import {Link} from 'react-router-dom';
 import SubmitButton from '../../component/SubmitBtn/SubmitButton';
 import {PF} from '../../config/env';
+import {LoginSuccess, StartLoading, StopLoading} from '../../context/AuthContext/AuthActions';
 import {useAuth} from '../../context/AuthContext/AuthContext';
+import {useTooltip} from '../../context/TooltipContext/TooltipContext';
+import {loginCall} from '../../services/apiCalls';
+import {saveToStorage} from '../../services/storage';
+import {handleError} from '../../utils/errorHandler';
 
 export default function Login() {
 	const email = useRef();
 	const password = useRef();
 	const [isActive, setisActive] = useState(false);
 	const [rememberMe, setRememberMe] = useState(false);
-	const {isFetching, error, signIn} = useAuth();
+	const {isFetching, error, dispatch} = useAuth();
+	const {showTooltip} = useTooltip();
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
-		signIn(
-			{
-				email: email.current.value.trim(),
-				password: password.current.value.trim(),
-			},
-			rememberMe
-		);
+		dispatch(StartLoading());
+		loginCall({
+			email: email.current.value.trim(),
+			password: password.current.value.trim(),
+		})
+			.then((res) => {
+				dispatch(LoginSuccess(res.data));
+				if (rememberMe) {
+					saveToStorage('local', 'user', res.data.user);
+					saveToStorage('local', 'token', res.data.token);
+					return;
+				}
+				saveToStorage('session', 'user', res.data.user);
+				saveToStorage('session', 'token', res.data.token);
+			})
+			.catch((error) => {
+				dispatch(StopLoading());
+				handleError(showTooltip, error);
+			});
 	};
 
 	return (

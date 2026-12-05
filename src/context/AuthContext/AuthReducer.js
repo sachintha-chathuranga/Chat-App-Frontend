@@ -19,7 +19,6 @@ const AuthReducer = (state, action) => {
 				user: action.payload.user,
 				token: action.payload.token,
 				isFetching: false,
-				error: null,
 			};
 
 		case 'UPDATE_USER':
@@ -31,14 +30,6 @@ const AuthReducer = (state, action) => {
 				...state,
 				user: action.payload.user,
 				isFetching: false,
-				error: null,
-			};
-
-		case 'SET_ERROR':
-			return {
-				...state,
-				isFetching: false,
-				error: action.payload,
 			};
 
 		case 'UPDATE_TOKEN':
@@ -60,13 +51,6 @@ const AuthReducer = (state, action) => {
 				user: null,
 				token: null,
 				isFetching: false,
-				error: null,
-			};
-
-		case 'CLEAR_ERROR':
-			return {
-				...state,
-				error: null,
 			};
 
 		default:

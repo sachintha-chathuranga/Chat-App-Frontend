@@ -2,10 +2,11 @@ import {VisibilityOffOutlined, VisibilityOutlined} from '@mui/icons-material';
 import {CircularProgress} from '@mui/material';
 import React, {memo, useRef, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import {ClearError} from '../../context/AuthContext/AuthActions';
 import {useAuth} from '../../context/AuthContext/AuthContext';
+import {useTooltip} from '../../context/TooltipContext/TooltipContext';
 import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import {userDeleteCall} from '../../services/apiCalls';
+import {handleError} from '../../utils/errorHandler';
 import './warning.css';
 
 function Warnnig({toggleWarning}) {
@@ -15,6 +16,7 @@ function Warnnig({toggleWarning}) {
 	const [isNext, setIsNext] = useState(false);
 	const {user, isFetching, error, dispatch} = useAuth();
 	const privateApi = useAxiosPrivate();
+	const {showTooltip} = useTooltip();
 
 	const handleDelete = (e) => {
 		e.preventDefault();
@@ -23,7 +25,9 @@ function Warnnig({toggleWarning}) {
 		};
 		password.current.value && (data.password = password.current.value.trim());
 
-		userDeleteCall(privateApi, data, dispatch).then((res) => res === 200 && navigate('/login'));
+		userDeleteCall(privateApi, data, dispatch)
+			.then((res) => navigate('/login'))
+			.catch((err) => handleError(showTooltip, err));
 	};
 
 	return (
@@ -68,7 +72,6 @@ function Warnnig({toggleWarning}) {
 								<button
 									onClick={() => {
 										toggleWarning();
-										dispatch(ClearError());
 									}}
 									className="cancel-btn"
 									disabled={isFetching}

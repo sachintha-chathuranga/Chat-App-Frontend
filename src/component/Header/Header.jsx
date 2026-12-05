@@ -14,9 +14,11 @@ import {Link, useNavigate} from 'react-router-dom';
 import {PF, imageUrl} from '../../config/env';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 import {useSocket} from '../../context/SocketContext/SocketContext';
+import {useTooltip} from '../../context/TooltipContext/TooltipContext';
 import {useVideoCall} from '../../context/VideoCallContext/VideoCallContext';
 import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import {clearMessages, logOutCall} from '../../services/apiCalls';
+import {handleError} from '../../utils/errorHandler';
 import CallNotification from '../CallNotification/CallNotification';
 import ThemeButton from '../ThemeButton';
 import './header.css';
@@ -29,6 +31,7 @@ const Header = (props) => {
 	const [show, setShow] = useState(false);
 	const {disconnectSocket} = useSocket();
 	const {isInVideoCall, callUser, incomingCall, outgoingCall} = useVideoCall();
+	const {showTooltip} = useTooltip();
 
 	useEffect(() => {
 		props.user.fname && setFullName(`${props.user.fname} ${props.user.lname}`);
@@ -52,12 +55,12 @@ const Header = (props) => {
 	};
 	const handleLogout = () => {
 		setShow(false);
-		logOutCall(privateApi, dispatch, user.user_id).then((res) => {
-			if (res === 200) {
+		logOutCall(privateApi, dispatch, user.user_id)
+			.then((res) => {
 				disconnectSocket();
 				navigate('/login');
-			}
-		});
+			})
+			.catch((err) => handleError(showTooltip, err));
 	};
 	const handleButton = () => {
 		setShow(false);

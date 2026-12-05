@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import SubmitButton from '../../component/SubmitBtn/SubmitButton';
 import {StartLoading, StopLoading} from '../../context/AuthContext/AuthActions';
 import {useAuth} from '../../context/AuthContext/AuthContext';
+import {useTooltip} from '../../context/TooltipContext/TooltipContext';
 import {sendOTPCall, signUpCall, verifyOTPCall} from '../../services/apiCalls';
 import {getStorageItem, removeStorageItem} from '../../services/storage';
 import {handleError} from '../../utils/errorHandler';
@@ -16,7 +17,7 @@ const VerifyEmail = () => {
 	const [countdown, setCountdown] = useState(RESEND_TIME);
 	const [resending, setResending] = useState(false);
 	const [inputError, setInputError] = useState(null);
-
+	const {showTooltip} = useTooltip();
 	const inputRefs = useRef([]);
 
 	// Countdown timer
@@ -98,10 +99,11 @@ const VerifyEmail = () => {
 			dispatch(StartLoading());
 			await verifyOTPCall(code, localUser.email, 'REGISTER');
 			await signUpCall(localUser);
+			showTooltip("Email verified successfully!", "success");
 			removeStorageItem('session', 'guest-user');
 		} catch (err) {
 			setOtp(Array(OTP_LENGTH).fill(''));
-			handleError(dispatch, err);
+			handleError(showTooltip, err);
 		} finally {
 			dispatch(StopLoading());
 		}
@@ -118,7 +120,7 @@ const VerifyEmail = () => {
 			setCountdown(RESEND_TIME);
 			inputRefs.current[0]?.focus();
 		} catch (err) {
-			handleError(dispatch, err);
+			handleError(showTooltip, err);
 		} finally {
 			setResending(false);
 		}

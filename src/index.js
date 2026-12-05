@@ -1,13 +1,14 @@
+import process from 'process';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import {AuthProvider} from './context/AuthContext/AuthContext';
 import {SocketMessageProvider} from './context/MessageContext/MessageContext';
 import {SocketProvider} from './context/SocketContext/SocketContext';
+import {TooltipProvider} from './context/TooltipContext/TooltipContext';
 import {VideoCallProvider} from './context/VideoCallContext/VideoCallContext';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
-import process from 'process';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 // this is important line to WebRTC peer to peer connection don't remove it
@@ -19,7 +20,9 @@ root.render(
 		<SocketProvider>
 			<SocketMessageProvider>
 				<VideoCallProvider>
-					<App />
+					<TooltipProvider>
+						<App />
+					</TooltipProvider>
 				</VideoCallProvider>
 			</SocketMessageProvider>
 		</SocketProvider>

@@ -1,14 +1,11 @@
-import {ClearError, SetError} from '../context/AuthContext/AuthActions';
-
-export const handleError = (dispatch, error) => {
+export const handleError = (showTooltip, error) => {
+	let message = '';
 	if (!error?.response) {
-		dispatch(SetError('Server does not respond!'));
+		message = 'Server does not respond!';
 	} else if (error.response?.data) {
-		dispatch(SetError(error.response.data));
+		message = error.response.data;
 	} else {
-		dispatch(SetError('You are currently offline. Check your internet Connection!'));
+		message = 'You are currently offline. Check your internet Connection!';
 	}
-	setTimeout(() => {
-		dispatch(ClearError());
-	}, 5000);
+	showTooltip(message, 'error');
 };

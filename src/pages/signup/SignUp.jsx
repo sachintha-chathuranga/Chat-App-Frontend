@@ -5,12 +5,12 @@ import SubmitButton from '../../component/SubmitBtn/SubmitButton';
 import {PF} from '../../config/env';
 import {StartLoading, StopLoading} from '../../context/AuthContext/AuthActions';
 import {useAuth} from '../../context/AuthContext/AuthContext';
+import {useTooltip} from '../../context/TooltipContext/TooltipContext';
 import {checkEmailAvailability, sendOTPCall} from '../../services/apiCalls';
 import {saveToStorage} from '../../services/storage';
 import {handleError} from '../../utils/errorHandler';
 
 function SignUp() {
-	console.log('signup page rendered');
 	const {isFetching, error, dispatch} = useAuth();
 	const fname = useRef();
 	const lname = useRef();
@@ -21,6 +21,7 @@ function SignUp() {
 	const [isSecPasswordVisible, setIsSecPasswordVisible] = useState(false);
 	const [inputError, setInputError] = useState(null);
 	const navigate = useNavigate();
+	const {showTooltip} = useTooltip();
 
 	const handleSubmit = (e) => {
 		e.preventDefault();
@@ -40,12 +41,12 @@ function SignUp() {
 						navigate('/verify-email');
 					})
 					.catch((error) => {
-						handleError(dispatch, error);
+						handleError(showTooltip, error);
 					})
 					.finally(() => dispatch(StopLoading()));
 			})
 			.catch((error) => {
-				handleError(dispatch, error);
+				handleError(showTooltip, error);
 				dispatch(StopLoading());
 			});
 	};
@@ -100,6 +101,7 @@ function SignUp() {
 							type="email"
 							ref={email}
 							placeholder="Enter your email"
+							inputMode="email"
 							required
 							title="Please enter valide email address!"
 						/>
@@ -110,7 +112,7 @@ function SignUp() {
 							type={isPasswordVisible ? 'text' : 'password'}
 							ref={password}
 							placeholder="Enter new password"
-							minLength={8}
+							minLength={6}
 							maxLength={15}
 							required
 						/>

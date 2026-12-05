@@ -3,21 +3,22 @@ import {CircularProgress} from '@mui/material';
 import axios from 'axios';
 import React, {memo, useRef, useState} from 'react';
 import {PF, imageUrl} from '../config/env';
-import {SetError, StartLoading} from '../context/AuthContext/AuthActions';
+import {StartLoading} from '../context/AuthContext/AuthActions';
 import {useAuth} from '../context/AuthContext/AuthContext';
+import {useTooltip} from '../context/TooltipContext/TooltipContext';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';
 import {deletPicture, getSignRequest, userUpdateCall} from '../services/apiCalls';
+import {handleError} from '../utils/errorHandler';
 import Header from './Header/Header';
 import SubmitButton from './SubmitBtn/SubmitButton';
 
 const validFileType = ['image/png', 'image/jpg', 'image/jpeg'];
 
 const Update = ({toggleWarning}) => {
-	const {user, isFetching, error, dispatch} = useAuth();
+	const {user, isFetching, dispatch} = useAuth();
 	const [file, setFile] = useState(null);
 	const fileInput = useRef(null);
 	const [isLoading, setisLoading] = useState(false);
-	const [success, setSuccess] = useState(null);
 	const [signedRequest, setsignedRequest] = useState(null);
 	const [uploadProgress, setuploadProgress] = useState(0);
 	const [profileUrl, setprofileUrl] = useState(null);
@@ -28,6 +29,7 @@ const Update = ({toggleWarning}) => {
 	const [isActive, setisActive] = useState(false);
 	const [localError, setLocalError] = useState(null);
 	const privateApi = useAxiosPrivate();
+	const {showTooltip} = useTooltip();
 
 	const deleteFile = () => {
 		setisLoading(true);
@@ -37,14 +39,11 @@ const Update = ({toggleWarning}) => {
 				profil_pic: null,
 			};
 			if (deletRes.status === 200) {
-				userUpdateCall(privateApi, data, dispatch).then((res) => {
-					if (res === 200) {
-						setSuccess(deletRes.data);
-						setTimeout(() => {
-							setSuccess(null);
-						}, 5000);
-					}
-				});
+				userUpdateCall(privateApi, data, dispatch)
+					.then((res) => {
+						showTooltip(deletRes.data, 'success');
+					})
+					.catch((err) => handleError(showTooltip, err));
 			}
 		});
 	};
@@ -60,16 +59,7 @@ const Update = ({toggleWarning}) => {
 			});
 			return res.status;
 		} catch (err) {
-			if (!err?.response) {
-				dispatch(SetError('No Sever Response'));
-				return 500;
-			} else if (err.response?.data) {
-				dispatch(SetError("profile picture doesn't upload"));
-				return err.response.status;
-			} else {
-				dispatch(SetError('You are currently offline. Check your internet Connection!'));
-				return 500;
-			}
+			handleError(showTooltip, err);
 		}
 	};
 
@@ -90,14 +80,11 @@ const Update = ({toggleWarning}) => {
 			}
 			uploadFile(file, signedRequest, dispatch).then((res) => {
 				if (res === 200) {
-					userUpdateCall(privateApi, data, dispatch).then((res) => {
-						if (res === 200) {
-							setSuccess('User updated successfully!');
-							setTimeout(() => {
-								setSuccess(null);
-							}, 5000);
-						}
-					});
+					userUpdateCall(privateApi, data, dispatch)
+						.then((res) => {
+							showTooltip('User updated successfully!', 'success');
+						})
+						.catch((err) => handleError(showTooltip, err));
 				} else {
 					fileInput.current.value = null;
 					setFile(null);
@@ -105,14 +92,11 @@ const Update = ({toggleWarning}) => {
 				}
 			});
 		} else if (data.email || data.password || data.fname || data.lname) {
-			userUpdateCall(privateApi, data, dispatch).then((res) => {
-				if (res === 200) {
-					setSuccess('User updated successfully!');
-					setTimeout(() => {
-						setSuccess(null);
-					}, 5000);
-				}
-			});
+			userUpdateCall(privateApi, data, dispatch)
+				.then((res) => {
+					showTooltip('User updated successfully!', 'success');
+				})
+				.catch((err) => handleError(showTooltip, err));
 		}
 	};
 
@@ -136,18 +120,19 @@ const Update = ({toggleWarning}) => {
 				return;
 			}
 			setFile(newFile);
-			getSignRequest(privateApi, newFile, dispatch).then((res) => {
-				if (res.status === 200) {
+			getSignRequest(privateApi, newFile, dispatch)
+				.then((res) => {
 					const urlObj = new URL(res.data.signedRequest);
 					// Get the pathname part and extract the last segment (filename)
 					const pathSegments = urlObj.pathname.split('/');
 					const fileNameWithExtension = pathSegments[pathSegments.length - 1];
 					setprofileUrl(fileNameWithExtension);
 					setsignedRequest(res.data.signedRequest);
-				} else {
+				})
+				.catch((err) => {
+					handleError(showTooltip, err);
 					setFile(null);
-				}
-			});
+				});
 		}
 	};
 
@@ -163,8 +148,6 @@ const Update = ({toggleWarning}) => {
 					/>
 				</div>
 				<form onSubmit={handleSubmit} autoComplete="off">
-					{success && <div className="success-txt">{success}</div>}
-					{error && <div className="error-txt">{error}</div>}
 					{localError && <div className="error-txt">{localError}</div>}
 					<div className="name-details">
 						<div className="field input">

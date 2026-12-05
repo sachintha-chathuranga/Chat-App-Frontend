@@ -1,6 +1,5 @@
 import {publicApi, tokenApi} from '../config/axios';
-import {ClearError, LogOut, SetError, StartLoading, UpdateToken, UpdateUser} from '../context/AuthContext/AuthActions';
-import {handleError} from '../utils/errorHandler';
+import {LogOut, StartLoading, UpdateToken, UpdateUser} from '../context/AuthContext/AuthActions';
 
 export const getNewToken = async (dispatch) => {
 	try {
@@ -8,14 +7,7 @@ export const getNewToken = async (dispatch) => {
 		dispatch(UpdateToken(res.data));
 		return res.data.token;
 	} catch (err) {
-		if (!err?.response) {
-			dispatch(SetError('No Sever Response'));
-		} else if (err.response?.data) {
-			alert(err.response.data);
-			dispatch(LogOut());
-		} else {
-			dispatch(SetError('You are currently offline. Check your internet Connection!'));
-		}
+		console.log(err);
 		return null;
 	}
 };
@@ -54,8 +46,7 @@ export const logOutCall = async (privateApi, dispatch, userId) => {
 		dispatch(LogOut());
 		return res.status;
 	} catch (err) {
-		handleError(dispatch, err);
-		return 500;
+		throw err;
 	}
 };
 export const userUpdateCall = async (privateApi, userCredintial, dispatch) => {
@@ -65,8 +56,7 @@ export const userUpdateCall = async (privateApi, userCredintial, dispatch) => {
 		dispatch(UpdateUser(res.data));
 		return res.status;
 	} catch (err) {
-		handleError(dispatch, err);
-		return 500;
+		throw err;
 	}
 };
 export const userDeleteCall = async (privateApi, userCredintial, dispatch) => {
@@ -76,8 +66,7 @@ export const userDeleteCall = async (privateApi, userCredintial, dispatch) => {
 		dispatch(LogOut());
 		return res.status;
 	} catch (err) {
-		handleError(dispatch, err);
-		return 500;
+		throw err;
 	}
 };
 export const fetchFriendList = async (privateApi, index) => {
@@ -119,14 +108,7 @@ export const fetchMessages = async (privateApi, friend_id) => {
 };
 export const clearMessages = async (privateApi, friend_id, dispatch) => {
 	dispatch(StartLoading());
-	await privateApi
-		.delete(`messages/messages/clear?friend_id=${friend_id}`)
-		.then((res) => {
-			dispatch(ClearError());
-		})
-		.catch((err) => {
-			dispatch(ClearError());
-		});
+	await privateApi.delete(`messages/messages/clear?friend_id=${friend_id}`);
 };
 export const readAllMessages = async (privateApi, friend_id) => {
 	try {
@@ -150,8 +132,7 @@ export const getSignRequest = async (privateApi, file, dispatch) => {
 		const res = await privateApi.get(`aws/sign-s3?file_name=${encodeURIComponent(file.name)}&file_type=${file.type}`);
 		return res;
 	} catch (err) {
-		handleError(dispatch, err);
-		return 500;
+		throw err;
 	}
 };
 

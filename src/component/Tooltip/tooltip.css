@@ -1,0 +1,105 @@
+.tooltip-container {
+	position: fixed;
+	top: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 99999;
+
+	width: min(420px, calc(100% - 30px));
+
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+
+	pointer-events: none;
+}
+
+.tooltip {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border-radius: 10px;
+	color: var(--text-color);
+	box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+	pointer-events: auto;
+}
+
+.tooltip-success {
+	background: var(--success-bg);
+	border-left: 5px solid var(--success);
+}
+
+.tooltip-error {
+	background: var(--error-bg);
+	border-left: 5px solid var(--error);
+}
+
+.tooltip-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 25px;
+	height: 25px;
+	min-width: 25px;
+	border-radius: 50%;
+	font-weight: bold;
+	color: white;
+}
+
+.tooltip-success .tooltip-icon {
+	background: var(--success);
+}
+
+.tooltip-error .tooltip-icon {
+	background: var(--error);
+}
+
+.tooltip p {
+	color: var(--text-color);
+	margin: 0;
+	flex: 1;
+	font-size: 14px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+/* Enter animation */
+.tooltip-enter {
+	animation: tooltip-enter 0.3s ease forwards;
+}
+@keyframes tooltip-enter {
+	from {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Exit animation */
+.tooltip-exit {
+	animation: tooltip-exit 0.3s ease forwards;
+}
+
+@keyframes tooltip-exit {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	to {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tooltip,
+	.tooltip-exit {
+		animation-duration: 0.01ms;
+	}
+}
