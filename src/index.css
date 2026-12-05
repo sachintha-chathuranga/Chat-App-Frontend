@@ -7,13 +7,14 @@
 	--base-color: #fff;
 	--base-variant: #c7c7c7;
 	--text-color: #111528;
-	--secondary-text: #8b8b8b;
+	--secondary-text: #7a8ba1;
 	--third-text: #ccc;
-	--primary-color: #333;
-	--primary-hover: #474747;
-	--primary-disable: #242424d5;
+	--primary-color: #10b32dd5;
+	--primary-hover: #10dd35d5;
+	--primary-disable: #c7c7c7d5;
+	--primary-glass: #10b32d24;
 	--btn-text-color: #ffffff;
-	--btn-text-color-disable: #ffffff6b;
+	--btn-text-color-disable: #a3a3a3f0;
 	--input-bg-color: #fff;
 	--input-border-color: #c7c7c7;
 	--highlight-text: #027dff;
@@ -28,8 +29,11 @@
 	--error-bg: #f8d7da;
 	--error-text: #a32632;
 	--error-border: #a32632;
+	--input-error-text: #d90303;
+	--input-error-border: #ff0000;
 	--skeleton: #e0e0e0;
 	--notification-bg: #b6ecc8cf;
+	--section-divider: #e2e8f0;
 }
 
 .darkmode {
@@ -39,11 +43,12 @@
 	--base-color: #040505;
 	--base-variant: #6f6f6fc2;
 	--text-color: #ffffff;
-	--secondary-text: #878787;
+	--secondary-text: #8494ab;
 	--third-text: #5f5f5f;
 	--primary-color: #0a899fd4;
 	--primary-hover: #0a899f;
-	--primary-disable: #0a899f9e;
+	--primary-disable: #0052619e;
+	--primary-glass: #0a899f70;
 	--btn-text-color: #ffffff;
 	--btn-text-color-disable: #ffffff6b;
 	--input-bg-color: #292929;
@@ -60,8 +65,11 @@
 	--error-bg: #a32632;
 	--error-text: #ffbcc3f2;
 	--error-border: #a32632;
+	--input-error-text: #ff7575;
+	--input-error-border: #ff5757;
 	--skeleton: #3a3a3a;
 	--notification-bg: #164742c9;
+	--section-divider: #3f3f3fdb;
 }
 
 * {
@@ -137,10 +145,10 @@ form .name-details .field:last-child {
 	flex-direction: column;
 	margin-bottom: 10px;
 }
-.login.form form .field.button {
+.login.form form .submit-btn {
 	margin-top: 10px;
 }
-.signup.form form .field.button {
+.signup.form form .submit-btn {
 	margin-top: 20px;
 }
 .form form .checkBoxField {
@@ -170,6 +178,15 @@ form .name-details .field:last-child {
 	color: var(--text-color);
 	border-radius: 5px;
 }
+.form form .input input.error {
+	border: 1px solid var(--input-error-border);
+}
+form .input .input-error {
+	padding-left: 6px;
+	padding-top: 4px;
+	font-size: small;
+	color: var(--input-error-text);
+}
 .form form .image input {
 	font-size: 17px;
 }
@@ -178,7 +195,7 @@ form .name-details .field:last-child {
 	position: absolute;
 	right: 15px;
 	color: var(--secondary-text);
-	top: 70%;
+	top: 46px;
 	transform: translateY(-50%);
 	cursor: pointer;
 }
@@ -265,6 +282,7 @@ form .name-details .field:last-child {
 	body {
 		/* min-height: 100%; */
 		background: var(--base-color);
+		overflow: hidden;
 	}
 	/*
 	#root {
@@ -287,7 +305,6 @@ form .name-details .field:last-child {
 	.form {
 		padding: 15px 18px;
 		width: 100%;
-		margin-bottom: 50px;
 	}
 
 	.form form {
@@ -318,11 +335,10 @@ form .name-details .field:last-child {
 		font-size: 16px;
 		border-radius: 5px;
 	}
-	.form form button.loginBtn {
-		margin-top: 10px;
-		height: 40px;
-		font-size: 16px;
-		border-radius: 5px;
+
+	.form form .field .svg {
+		font-size: 20px;
+		top: 50px;
 	}
 	.form .link {
 		margin: 6px 0;

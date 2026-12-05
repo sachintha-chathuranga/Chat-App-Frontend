@@ -1,19 +1,26 @@
-button.submit-btn {
-	height: 45px;
+.submit-btn {
+	height: 50px;
+	padding: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
 	border: none;
 	font-size: 17px;
-	font-weight: 400;
+	font-weight: 600;
 	background: var(--primary-color);
 	color: var(--btn-text-color);
-	border-radius: 5px;
+	border-radius: 8px;
 	cursor: pointer;
+	transition: background 0.2s;
 }
 
 @media only screen and (max-width: 500px) {
-	button.submit-btn {
+	.submit-btn {
 		margin-top: 10px;
-		height: 40px;
-		font-size: 16px;
-		border-radius: 5px;
+		font-size: 15px;
+	}
+	.submit-btn:hover:not(:disabled) {
+		background: var(--primary-color);
 	}
 }

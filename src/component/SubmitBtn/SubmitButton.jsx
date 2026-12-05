@@ -3,7 +3,7 @@ import React from 'react';
 import './button.css';
 const SubmitButton = (props) => {
 	return (
-		<button type="submit" className="submit-btn" disabled={props.isFetching}>
+		<button type="submit" className="submit-btn" disabled={props.disabled}>
 			{props.isFetching ? (
 				<CircularProgress
 					style={{

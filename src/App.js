@@ -1,16 +1,18 @@
 import {Navigate, Route, BrowserRouter as Router, Routes} from 'react-router-dom';
 import ThemeButton from './component/ThemeButton';
+import {useAuth} from './context/AuthContext/AuthContext';
 import Chat from './pages/chat/Chat';
 import Home from './pages/home/Home';
 import Login from './pages/login/Login';
 import Profile from './pages/profile/Profile';
 import SignUp from './pages/signup/SignUp';
-import { useAuth } from './context/AuthContext/AuthContext';
+import VerifyEmail from './pages/verify-email/VerifyEmail';
 import VideoCall from './pages/video-call/VideoCall';
+import {getStorageItem} from './services/storage';
 
 function App() {
 	const {user} = useAuth();
-
+	const geustUser = getStorageItem('session', 'guest-user');
 	return (
 		<>
 			<Router>
@@ -54,6 +56,22 @@ function App() {
 									<ThemeButton type={'outside'} />
 									<SignUp />
 								</>
+							)
+						}
+					/>
+
+					<Route
+						path="/verify-email"
+						element={
+							user ? (
+								<Navigate to="/" />
+							) : geustUser ? (
+								<>
+									<ThemeButton type={'outside'} />
+									<VerifyEmail />
+								</>
+							) : (
+								<Navigate to="/login" />
 							)
 						}
 					/>

@@ -1,0 +1,121 @@
+.form.verification-card header {
+	display: flex;
+	flex-direction: column;
+}
+.verification-icon {
+	width: 65px;
+	height: 65px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0 auto 20px;
+	border-radius: 50%;
+	background: var(--primary-glass);
+	color: var(--primary-color);
+	font-size: 30px;
+}
+
+.verification-card h1 {
+	margin: 0 0 10px;
+	color: var(--text-color);
+	font-size: 26px;
+}
+
+.verification-description {
+	color: var(--secondary-text);
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0;
+	text-align: center;
+}
+
+.verification-email {
+	color: var(--highlight-text);
+	font-weight: 600;
+}
+
+.otp-label {
+	display: block;
+	text-align: left;
+	color: var(--text-color);
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+
+.otp-input-container {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-bottom: 22px;
+}
+
+.otp-input {
+	width: 48px;
+	height: 52px;
+	border: 1px solid var(--input-border-color);
+	border-radius: 8px;
+	outline: none;
+	text-align: center;
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--text-color);
+	background: var(--input-bg-color);
+	transition: border-color 0.2s, box-shadow 0.2s;
+	box-sizing: border-box;
+}
+
+.otp-input:focus {
+	border-color: var(--primary-color);
+	box-shadow: 0 0 0 3px rgba(22, 132, 71, 0.12);
+}
+
+.resend-container {
+	margin-top: 25px;
+	display: flex;
+}
+
+.resend-container p {
+	color: var(--secondary-text);
+	font-size: 14px;
+}
+
+.resend-button {
+	margin-left: 5px;
+	border: none;
+	background: transparent;
+	color: var(--highlight-text);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.resend-button:disabled {
+	color: #94a3b8;
+	cursor: not-allowed;
+}
+
+.verification-footer {
+	border-top: 1px solid var(--section-divider);
+	padding-top: 18px;
+	margin-top: 25px;
+	color: var(--secondary-text);
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+@media (max-width: 400px) {
+	.verification-card {
+		padding: 25px 18px;
+	}
+
+	.otp-input-container {
+		gap: 7px;
+	}
+
+	.otp-input {
+		width: 42px;
+		height: 48px;
+		font-size: 20px;
+	}
+}

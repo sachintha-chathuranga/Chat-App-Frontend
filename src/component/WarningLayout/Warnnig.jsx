@@ -23,13 +23,7 @@ function Warnnig({toggleWarning}) {
 		};
 		password.current.value && (data.password = password.current.value.trim());
 
-		userDeleteCall(privateApi, data, dispatch).then((res) => {
-			res === 200
-				? navigate('/login')
-				: setTimeout(() => {
-						dispatch(ClearError());
-				  }, 5000);
-		});
+		userDeleteCall(privateApi, data, dispatch).then((res) => res === 200 && navigate('/login'));
 	};
 
 	return (

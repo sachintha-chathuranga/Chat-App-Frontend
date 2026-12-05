@@ -12,3 +12,10 @@ export const saveToStorage = (storageType, key, value) => {
 		sessionStorage.setItem(key, JSON.stringify(value));
 	}
 };
+export const removeStorageItem = (storageType, key) => {
+	if (storageType === 'local') {
+		localStorage.removeItem(key);
+	} else {
+		sessionStorage.removeItem(key);
+	}
+};

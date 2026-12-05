@@ -1,8 +1,8 @@
 import {createContext, useCallback, useContext, useReducer} from 'react';
-import {loginCall, signUpCall} from '../../services/apiCalls';
+import {loginCall} from '../../services/apiCalls';
 import {getStorageItem, saveToStorage} from '../../services/storage';
-import {handleAuthError} from '../../utils/errorHandler';
-import {LoginSuccess, StartLoading, StopLoading} from './AuthActions';
+import {handleError} from '../../utils/errorHandler';
+import {LoginSuccess, StartLoading} from './AuthActions';
 import AuthReducer from './AuthReducer';
 
 export const INITIAL_STATE = {
@@ -31,20 +31,7 @@ const AuthContextProvider = ({children}) => {
 				saveToStorage('session', 'token', res.data.token);
 			})
 			.catch((error) => {
-				handleAuthError(dispatch, error);
-			});
-	}, []);
-
-	const signUp = useCallback((userCredintial) => {
-		dispatch(StartLoading());
-		return signUpCall(userCredintial)
-			.then((data) => {
-				dispatch(StopLoading());
-				return 200;
-			})
-			.catch((error) => {
-				handleAuthError(dispatch, error);
-				return 500;
+				handleError(dispatch, error);
 			});
 	}, []);
 
@@ -57,7 +44,6 @@ const AuthContextProvider = ({children}) => {
 				error: state.error,
 				dispatch,
 				signIn,
-				signUp,
 			}}
 		>
 			{children}

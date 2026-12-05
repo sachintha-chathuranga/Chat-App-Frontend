@@ -12,7 +12,6 @@ import {IconButton} from '@mui/material';
 import {memo, useCallback, useEffect, useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {PF, imageUrl} from '../../config/env';
-import {ClearError} from '../../context/AuthContext/AuthActions';
 import {useAuth} from '../../context/AuthContext/AuthContext';
 import {useSocket} from '../../context/SocketContext/SocketContext';
 import {useVideoCall} from '../../context/VideoCallContext/VideoCallContext';
@@ -57,10 +56,6 @@ const Header = (props) => {
 			if (res === 200) {
 				disconnectSocket();
 				navigate('/login');
-			} else {
-				setTimeout(() => {
-					dispatch(ClearError());
-				}, 5000);
 			}
 		});
 	};

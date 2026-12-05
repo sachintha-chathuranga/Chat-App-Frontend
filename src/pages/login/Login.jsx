@@ -60,9 +60,8 @@ export default function Login() {
 						/>
 						<label htmlFor="checkBox">Keep my signIn</label>
 					</div>
-					<div className="field button">
-						<SubmitButton text="Login" isFetching={isFetching} />
-					</div>
+
+					<SubmitButton disabled={isFetching} text="Login" isFetching={isFetching} />
 				</form>
 				<div className="link">
 					Not yet signed up? <Link to="/signUp">Signup </Link>now

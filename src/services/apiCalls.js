@@ -1,9 +1,6 @@
-import axios from 'axios';
-
 import {publicApi, tokenApi} from '../config/axios';
 import {ClearError, LogOut, SetError, StartLoading, UpdateToken, UpdateUser} from '../context/AuthContext/AuthActions';
 import {handleError} from '../utils/errorHandler';
-import { API_URL } from '../config/env';
 
 export const getNewToken = async (dispatch) => {
 	try {
@@ -34,11 +31,20 @@ export const loginCall = async (userCredintial) => {
 
 export const signUpCall = async (userCredintial) => {
 	try {
-		const res = await axios.post(`${API_URL}auth/sign-up`, userCredintial);
+		const res = await publicApi.post(`auth/sign-up`, userCredintial);
 		return res.data;
 	} catch (err) {
 		throw err;
 	}
+};
+export const checkEmailAvailability = async (email) => {
+	return await publicApi.get(`auth/email/${email}`);
+};
+export const sendOTPCall = async (email, purpose) => {
+	return await publicApi.post(`auth/send-email-otp`, {email, purpose});
+};
+export const verifyOTPCall = async (otp, email, purpose) => {
+	return await publicApi.post(`auth/verify-email-otp`, {otp, email, purpose});
 };
 
 export const logOutCall = async (privateApi, dispatch, userId) => {
@@ -48,7 +54,7 @@ export const logOutCall = async (privateApi, dispatch, userId) => {
 		dispatch(LogOut());
 		return res.status;
 	} catch (err) {
-		handleError(err, dispatch);
+		handleError(dispatch, err);
 		return 500;
 	}
 };
@@ -59,7 +65,7 @@ export const userUpdateCall = async (privateApi, userCredintial, dispatch) => {
 		dispatch(UpdateUser(res.data));
 		return res.status;
 	} catch (err) {
-		handleError(err, dispatch);
+		handleError(dispatch, err);
 		return 500;
 	}
 };
@@ -70,7 +76,7 @@ export const userDeleteCall = async (privateApi, userCredintial, dispatch) => {
 		dispatch(LogOut());
 		return res.status;
 	} catch (err) {
-		handleError(err, dispatch);
+		handleError(dispatch, err);
 		return 500;
 	}
 };
@@ -144,7 +150,7 @@ export const getSignRequest = async (privateApi, file, dispatch) => {
 		const res = await privateApi.get(`aws/sign-s3?file_name=${encodeURIComponent(file.name)}&file_type=${file.type}`);
 		return res;
 	} catch (err) {
-		handleError(err, dispatch);
+		handleError(dispatch, err);
 		return 500;
 	}
 };

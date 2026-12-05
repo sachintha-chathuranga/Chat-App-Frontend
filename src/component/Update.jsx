@@ -3,7 +3,7 @@ import {CircularProgress} from '@mui/material';
 import axios from 'axios';
 import React, {memo, useRef, useState} from 'react';
 import {PF, imageUrl} from '../config/env';
-import {ClearError, SetError, StartLoading} from '../context/AuthContext/AuthActions';
+import {SetError, StartLoading} from '../context/AuthContext/AuthActions';
 import {useAuth} from '../context/AuthContext/AuthContext';
 import useAxiosPrivate from '../hooks/useAxiosPrivate';
 import {deletPicture, getSignRequest, userUpdateCall} from '../services/apiCalls';
@@ -17,7 +17,7 @@ const Update = ({toggleWarning}) => {
 	const [file, setFile] = useState(null);
 	const fileInput = useRef(null);
 	const [isLoading, setisLoading] = useState(false);
-	const [success, setsuccess] = useState(null);
+	const [success, setSuccess] = useState(null);
 	const [signedRequest, setsignedRequest] = useState(null);
 	const [uploadProgress, setuploadProgress] = useState(0);
 	const [profileUrl, setprofileUrl] = useState(null);
@@ -26,30 +26,25 @@ const Update = ({toggleWarning}) => {
 	const email = useRef();
 	const password = useRef();
 	const [isActive, setisActive] = useState(false);
-	const [severError, setSeverError] = useState(null);
+	const [localError, setLocalError] = useState(null);
 	const privateApi = useAxiosPrivate();
 
 	const deleteFile = () => {
 		setisLoading(true);
-		deletPicture(privateApi, user.profil_pic).then((res) => {
+		deletPicture(privateApi, user.profil_pic).then((deletRes) => {
 			setisLoading(false);
 			const data = {
 				profil_pic: null,
 			};
-			if (res.status === 200) {
-				setsuccess(res.data);
+			if (deletRes.status === 200) {
 				userUpdateCall(privateApi, data, dispatch).then((res) => {
-					if (res !== 200) {
+					if (res === 200) {
+						setSuccess(deletRes.data);
 						setTimeout(() => {
-							dispatch(ClearError());
-							setsuccess(null);
+							setSuccess(null);
 						}, 5000);
 					}
 				});
-			} else {
-				setTimeout(() => {
-					dispatch(ClearError());
-				}, 5000);
 			}
 		});
 	};
@@ -96,26 +91,25 @@ const Update = ({toggleWarning}) => {
 			uploadFile(file, signedRequest, dispatch).then((res) => {
 				if (res === 200) {
 					userUpdateCall(privateApi, data, dispatch).then((res) => {
-						if (res !== 200) {
+						if (res === 200) {
+							setSuccess('User updated successfully!');
 							setTimeout(() => {
-								dispatch(ClearError());
+								setSuccess(null);
 							}, 5000);
 						}
 					});
 				} else {
 					fileInput.current.value = null;
-					setTimeout(() => {
-						dispatch(ClearError());
-					}, 5000);
 					setFile(null);
 					setsignedRequest(null);
 				}
 			});
 		} else if (data.email || data.password || data.fname || data.lname) {
 			userUpdateCall(privateApi, data, dispatch).then((res) => {
-				if (res !== 200) {
+				if (res === 200) {
+					setSuccess('User updated successfully!');
 					setTimeout(() => {
-						dispatch(ClearError());
+						setSuccess(null);
 					}, 5000);
 				}
 			});
@@ -125,17 +119,17 @@ const Update = ({toggleWarning}) => {
 	const handleFile = (newFile) => {
 		if (newFile) {
 			if (!validFileType.find((type) => type === newFile.type)) {
-				setSeverError('File must be in jpg, png or jpeg format');
+				setLocalError('File must be in jpg, png or jpeg format');
 				setTimeout(() => {
-					setSeverError(null);
+					setLocalError(null);
 				}, 5000);
 				setFile(null);
 				fileInput.current.value = null;
 				return;
 			} else if (newFile.size > 2000000) {
-				setSeverError('File size should be less than 2MB');
+				setLocalError('File size should be less than 2MB');
 				setTimeout(() => {
-					setSeverError(null);
+					setLocalError(null);
 				}, 5000);
 				setFile(null);
 				fileInput.current.value = null;
@@ -152,10 +146,6 @@ const Update = ({toggleWarning}) => {
 					setsignedRequest(res.data.signedRequest);
 				} else {
 					setFile(null);
-					setSeverError('Sever does not respond!');
-					setTimeout(() => {
-						setSeverError(null);
-					}, 5000);
 				}
 			});
 		}
@@ -175,7 +165,7 @@ const Update = ({toggleWarning}) => {
 				<form onSubmit={handleSubmit} autoComplete="off">
 					{success && <div className="success-txt">{success}</div>}
 					{error && <div className="error-txt">{error}</div>}
-					{severError && <div className="error-txt">{severError}</div>}
+					{localError && <div className="error-txt">{localError}</div>}
 					<div className="name-details">
 						<div className="field input">
 							<label>First Name</label>
