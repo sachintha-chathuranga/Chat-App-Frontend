@@ -55,7 +55,7 @@ const Header = (props) => {
 	};
 	const handleLogout = () => {
 		setShow(false);
-		logOutCall(privateApi, dispatch, user.user_id)
+		logOutCall(dispatch, user.user_id)
 			.then((res) => {
 				disconnectSocket();
 				navigate('/login');
