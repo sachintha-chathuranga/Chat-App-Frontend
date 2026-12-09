@@ -39,14 +39,14 @@ export const verifyOTPCall = async (otp, email, purpose) => {
 	return await publicApi.post(`auth/verify-email-otp`, {otp, email, purpose});
 };
 
-export const logOutCall = async (privateApi, dispatch, userId) => {
+export const logOutCall = async (dispatch, userId) => {
 	dispatch(StartLoading());
 	try {
-		const res = await privateApi.post(`auth/sign-out`, {userId});
+		const res = await publicApi.post(`auth/sign-out`, {userId});
 		dispatch(LogOut());
 		return res.status;
 	} catch (err) {
-		throw err;
+		console.log(err);
 	}
 };
 export const userUpdateCall = async (privateApi, userCredintial, dispatch) => {

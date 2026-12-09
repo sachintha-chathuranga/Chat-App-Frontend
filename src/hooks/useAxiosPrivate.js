@@ -1,13 +1,17 @@
 import {useEffect} from 'react';
-import {getNewToken} from '../services/apiCalls';
+import {useNavigate} from 'react-router-dom';
 import {publicApi} from '../config/axios';
 import {useAuth} from '../context/AuthContext/AuthContext';
+import {useSocket} from '../context/SocketContext/SocketContext';
+import {getNewToken, logOutCall} from '../services/apiCalls';
 
 // Shared between all requests using this module
 let refreshPromise = null;
-
+let logoutPromise = null;
 const useAxiosPrivate = () => {
-	const {token, dispatch} = useAuth();
+	const {user, token, dispatch} = useAuth();
+	const navigate = useNavigate();
+	const {disconnectSocket} = useSocket();
 
 	useEffect(() => {
 		const requestIntercept = publicApi.interceptors.request.use(
@@ -39,7 +43,17 @@ const useAxiosPrivate = () => {
 						prevRequest.headers['Authorization'] = `Bearer ${newToken}`;
 						return publicApi(prevRequest);
 					}
-					return Promise.reject(err);
+					if (!logoutPromise) {
+						logoutPromise = logOutCall(dispatch, user.user_id)
+							.then(() => {
+								disconnectSocket();
+								navigate('/login');
+							})
+							.finally(() => {
+								logoutPromise = null;
+							});
+					}
+					await logoutPromise;
 				}
 				return Promise.reject(err);
 			}
@@ -49,7 +63,8 @@ const useAxiosPrivate = () => {
 			publicApi.interceptors.request.eject(requestIntercept);
 			publicApi.interceptors.response.eject(responseIntercept);
 		};
-	}, [token, dispatch]);
+		// eslint-disable-next-line
+	}, [token, dispatch, disconnectSocket, user.user_id]);
 
 	return publicApi;
 };
