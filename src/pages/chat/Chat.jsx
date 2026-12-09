@@ -11,6 +11,7 @@ import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import useMessage from '../../hooks/useMessage';
 import {getFriend, readAllMessages} from '../../services/apiCalls';
 import './chat.css';
+import { CircularProgress } from '@mui/material';
 
 const skeletonMessages = [
 	{type: 1, id: 1},
@@ -137,7 +138,17 @@ export default function Chat() {
 						placeholder="Type a message here..."
 					/>
 					<button disabled={sendingMessage} onClick={sendMessage} className="message-btn" type="submit">
-						<Telegram />
+						{sendingMessage ? (
+							<CircularProgress
+								style={{
+									color: 'white',
+									width: '25px',
+									height: '25px',
+								}}
+							/>
+						) : (
+							<Telegram />
+						)}
 					</button>
 				</div>
 			</section>
