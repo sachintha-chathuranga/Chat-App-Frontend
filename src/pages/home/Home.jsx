@@ -12,6 +12,7 @@ import {fetchAllNotification, getFriend} from '../../services/apiCalls';
 import './home.css';
 
 const Home = () => {
+	console.log("Home Screen Render")
 	const privateApi = useAxiosPrivate();
 	const {socketMessage, setSocketMessage} = useSocketMessage();
 	const {user} = useAuth();

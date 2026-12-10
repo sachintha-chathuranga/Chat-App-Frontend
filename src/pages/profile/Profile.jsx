@@ -4,10 +4,10 @@ import Warnnig from '../../component/WarningLayout/Warnnig';
 import './profile.css';
 
 export default function Profile() {
+	console.log("profile screen render")
 	const [isWarning, setisWarning] = useState(false);
 
 	const toggleWarning = useCallback(() => {
-		console.log('toogle warongn');
 		setisWarning(!isWarning);
 	}, [isWarning]);
 
