@@ -1,4 +1,5 @@
 import {FlashOnRounded, Telegram} from '@mui/icons-material';
+import {CircularProgress} from '@mui/material';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {useParams} from 'react-router-dom';
 import Header from '../../component/Header/Header';
@@ -11,7 +12,6 @@ import useAxiosPrivate from '../../hooks/useAxiosPrivate';
 import useMessage from '../../hooks/useMessage';
 import {getFriend, readAllMessages} from '../../services/apiCalls';
 import './chat.css';
-import { CircularProgress } from '@mui/material';
 
 const skeletonMessages = [
 	{type: 1, id: 1},
@@ -22,7 +22,7 @@ const skeletonMessages = [
 ];
 
 export default function Chat() {
-	console.log('chat render');
+	console.log('Chat screen render');
 	const {user} = useAuth();
 	const {socket, isConnected} = useSocket();
 	const {socketMessage, setSocketMessage} = useSocketMessage();
@@ -40,11 +40,12 @@ export default function Chat() {
 		}
 	}, []);
 
-	const {messages, setMessages, error, isMessageFetching} = useMessage(params.friend_id, scrollToBottom);
+	const {messages, setMessages, isMessageFetching} = useMessage(params.friend_id, scrollToBottom);
 
 	useEffect(() => {
 		readAllMessages(privateApi, params.friend_id);
-	}, [privateApi, params.friend_id, messages]);
+		// eslint-disable-next-line
+	}, [messages]);
 
 	useEffect(() => {
 		setIsFriendFetching(true);
@@ -104,7 +105,6 @@ export default function Chat() {
 				/>
 
 				<div className="chat-box" ref={chatBox}>
-					{error && <div className="error-txt">{error}</div>}
 					{!isMessageFetching ? (
 						messages.length !== 0 ? (
 							messages.map((msg, index) =>
