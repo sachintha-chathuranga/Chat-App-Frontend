@@ -72,8 +72,6 @@ const SocketContextProvider = ({children}) => {
 	useEffect(() => {
 		if (token) {
 			connectSocket();
-		} else {
-			disconnectSocket();
 		}
 		// eslint-disable-next-line
 	}, [token]);
