@@ -64,7 +64,7 @@ const useAxiosPrivate = () => {
 			publicApi.interceptors.response.eject(responseIntercept);
 		};
 		// eslint-disable-next-line
-	}, [token, dispatch, disconnectSocket, user.user_id]);
+	}, [token]);
 
 	return publicApi;
 };
