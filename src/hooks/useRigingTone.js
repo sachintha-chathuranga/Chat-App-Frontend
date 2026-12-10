@@ -17,7 +17,7 @@ const useRigingTone = () => {
 			}
 		};
 	}, []);
-	
+
 	useEffect(() => {
 		// Create audio object once
 		outgoingAudioRef.current = new Audio('/sounds/hangouts_outgoing.mp3'); // place ringtone in public/sounds

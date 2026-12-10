@@ -17,7 +17,6 @@ const peerConfig = {
 const VideoCallContextProvider = ({children}) => {
 	const {user} = useAuth();
 	const {socket} = useSocket();
-
 	const userVideo = useRef();
 	const friendVideo = useRef();
 	const connectionRef = useRef();
@@ -336,6 +335,14 @@ const VideoCallContextProvider = ({children}) => {
 	);
 };
 
-export const useVideoCall = () => useContext(VideoCallContext);
+export const useVideoCall = () => {
+	const context = useContext(VideoCallContext);
+
+	if (!context) {
+		throw new Error('useVideoCall must be used inside VideoCallContext Provider');
+	}
+
+	return context;
+};
 
 export const VideoCallProvider = VideoCallContextProvider;

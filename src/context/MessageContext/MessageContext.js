@@ -25,7 +25,14 @@ const MessageContextProvider = ({children}) => {
 
 	return <MessageContext.Provider value={{socketMessage, setSocketMessage}}>{children}</MessageContext.Provider>;
 };
+export const useSocketMessage = () => {
+	const context = useContext(MessageContext);
 
-export const useSocketMessage = () => useContext(MessageContext);
+	if (!context) {
+		throw new Error('useSocketMessage must be used inside MessageContext Provider');
+	}
+
+	return context;
+};
 
 export const SocketMessageProvider = MessageContextProvider;

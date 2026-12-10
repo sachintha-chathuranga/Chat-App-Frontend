@@ -19,16 +19,16 @@ const useMessage = (friend_id, scrolltoBottom) => {
 			})
 			.catch((e) => {
 				if (!e?.response) {
-					setIsMessageFeting(false)
+					setIsMessageFeting(false);
 					isMount && seterror('No Sever Response');
 				} else if (e.response?.data) {
-					setIsMessageFeting(false)
+					setIsMessageFeting(false);
 					isMount && seterror(e.response.data);
 				} else {
-					setIsMessageFeting(false)
+					setIsMessageFeting(false);
 					isMount && seterror('You are currently offline. Check your internet Connection!');
 				}
-			})
+			});
 		return () => {
 			setisMount(false);
 		};

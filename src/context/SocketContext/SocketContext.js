@@ -84,7 +84,12 @@ const SocketContextProvider = ({children}) => {
 		</SocketContext.Provider>
 	);
 };
-
-export const useSocket = () => useContext(SocketContext);
+export const useSocket = () => {
+	const context = useContext(SocketContext);
+	if (!context) {
+		throw new Error('useSocket must be used inside SocketContext Provider');
+	}
+	return context;
+};
 
 export const SocketProvider = SocketContextProvider;

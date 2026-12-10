@@ -26,7 +26,14 @@ const AuthContextProvider = ({children}) => {
 		</AuthContext.Provider>
 	);
 };
+export const useAuth = () => {
+	const context = useContext(AuthContext);
 
-export const useAuth = () => useContext(AuthContext);
+	if (!context) {
+		throw new Error('useAuth must be used inside AuthContext Provider');
+	}
+
+	return context;
+};
 
 export const AuthProvider = AuthContextProvider;
