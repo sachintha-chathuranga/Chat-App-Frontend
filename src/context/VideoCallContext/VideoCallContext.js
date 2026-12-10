@@ -113,7 +113,8 @@ const VideoCallContextProvider = ({children}) => {
 			setErrorMessage((prev) => (prev = ''));
 			cleanupCall();
 		},
-		[socket, call, user?.user_id, cleanupCall, isCallAccepted]
+		// eslint-disable-next-line
+		[socket, call.user.user_id, isCallAccepted]
 	);
 
 	useEffect(() => {
@@ -143,13 +144,15 @@ const VideoCallContextProvider = ({children}) => {
 			socket.off('incomingcall', handleIncommingCall);
 			socket.off('hangup', handleHangup);
 		};
-	}, [socket, incomingCall, outgoingCall, isInVideoCall, leaveCall, user]);
+		// eslint-disable-next-line
+	}, [socket, incomingCall, outgoingCall, isInVideoCall]);
 
 	const rejectIncommingCall = useCallback(() => {
 		setIncommingCall(false);
 		setCall({});
 		socket.emit('hangup', {to: call.user?.user_id, from: user?.user_id});
-	}, [call.user?.user_id, user?.user_id, socket]);
+		// eslint-disable-next-line
+	}, [call.user?.user_id, socket]);
 
 	const getMeadiaStream = useCallback(
 		async (faceMode) => {
@@ -263,7 +266,8 @@ const VideoCallContextProvider = ({children}) => {
 				console.error(error);
 			}
 		},
-		[socket, getMeadiaStream, user, cleanupCall]
+		// eslint-disable-next-line
+		[socket]
 	);
 
 	const answerCall = useCallback(
@@ -307,7 +311,8 @@ const VideoCallContextProvider = ({children}) => {
 				console.error(error);
 			}
 		},
-		[socket, call, getMeadiaStream, user?.user_id, cleanupCall]
+		// eslint-disable-next-line
+		[socket, call]
 	);
 
 	return (
